@@ -1,0 +1,7 @@
+/*ax7020_pio*/
+the_ROM_image:
+{
+  [bootloader]<ax7020_pio/boot/fsbl.elf>
+   <bitstream> 
+  <elf>
+}

@@ -1,0 +1,273 @@
+10:06:13 INFO  : Registering command handlers for Vitis TCF services
+10:06:13 INFO  : plnx-install-location is set to ''
+10:06:44 INFO  : Result from executing command 'reportPlatform': {ax7020_pio={standalone_a9={Os=standalone, DomainName=standalone_a9, CpuType=cortex-a9, CpuInstance=ps7_cortexa9_0}}}
+10:06:44 INFO  : Result from executing command 'reportPlatform': {ax7020_pio={standalone_a9={Os=standalone, DomainName=standalone_a9, CpuType=cortex-a9, CpuInstance=ps7_cortexa9_0}}}
+10:06:44 INFO  : Result from executing command 'reportPlatform': {ax7020_pio={standalone_a9={Os=standalone, DomainName=standalone_a9, CpuType=cortex-a9, CpuInstance=ps7_cortexa9_0}}}
+10:06:47 INFO  : Successfully done query RDI_DATADIR 
+10:06:53 INFO  : Result from executing command 'reportApp': {fsblpath=fsbl is not available in the platform., Platform Path=E:/soc_pio-apb_soc_pio/build/vitis_w25q64/ax7020_pio/export/ax7020_pio/ax7020_pio.xpfm, Domain=standalone_a9, platform=ax7020_pio}
+10:06:53 INFO  : Result from executing command 'getDefinitions': {assembler-flags={description=Miscellaneous flags for assembler , props=add set}, build-config={values=Debug,Release, description=Get/set build configuration, props=set}, library-search-path={description=Search path for the libraries added, props=add remove}, compiler-misc={description=Compiler miscellaneous flags, props=add set}, define-compiler-symbols={description=Define symbols. Ex. MYSYMBOL, props=add remove}, compiler-optimization={values=None (-O0), Optimize (-O1), Optimize more (-O2), Optimize most (-O3), Optimize for size (-Os), description=Optimization level, props=set}, libraries={description=Libraries to be added while linking, props=add remove}, undef-compiler-symbols={description=Undefine symbols. Ex. MYSYMBOL, props=add remove}, linker-misc={description=Linker miscellaneous flags, props=add set}, include-path={description=Include path for header files, props=add remove}, linker-script={description=Linker script for linking the program sections, props=set}}
+10:06:53 INFO  : Result from executing command 'getProjects': ax7020_pio;pio_w25q64;pio_w25q64_system
+10:06:53 INFO  : Result from executing command 'get': null
+10:06:53 INFO  : Result from executing command 'reportApp': {fsblpath=fsbl is not available in the platform., Platform Path=E:/soc_pio-apb_soc_pio/build/vitis_w25q64/ax7020_pio/export/ax7020_pio/ax7020_pio.xpfm, Domain=standalone_a9, platform=ax7020_pio}
+10:06:53 INFO  : Result from executing command 'getDefinitions': {assembler-flags={description=Miscellaneous flags for assembler , props=add set}, build-config={values=Debug,Release, description=Get/set build configuration, props=set}, library-search-path={description=Search path for the libraries added, props=add remove}, compiler-misc={description=Compiler miscellaneous flags, props=add set}, define-compiler-symbols={description=Define symbols. Ex. MYSYMBOL, props=add remove}, compiler-optimization={values=None (-O0), Optimize (-O1), Optimize more (-O2), Optimize most (-O3), Optimize for size (-Os), description=Optimization level, props=set}, libraries={description=Libraries to be added while linking, props=add remove}, undef-compiler-symbols={description=Undefine symbols. Ex. MYSYMBOL, props=add remove}, linker-misc={description=Linker miscellaneous flags, props=add set}, include-path={description=Include path for header files, props=add remove}, linker-script={description=Linker script for linking the program sections, props=set}}
+10:06:53 INFO  : Result from executing command 'getProjects': ax7020_pio;pio_w25q64;pio_w25q64_system
+10:06:54 INFO  : Result from executing command 'add': null
+10:07:24 INFO  : Checking for BSP changes to sync application flags for project 'pio_w25q64'...
+10:07:29 ERROR : xsct server communication channel has closed unexpectedly.
+java.net.SocketException: Connection reset
+	at java.base/java.net.SocketInputStream.read(Unknown Source)
+	at java.base/java.net.SocketInputStream.read(Unknown Source)
+	at java.base/java.io.BufferedInputStream.read1(Unknown Source)
+	at java.base/java.io.BufferedInputStream.read(Unknown Source)
+	at java.base/java.io.FilterInputStream.read(Unknown Source)
+	at org.eclipse.tcf.core.ChannelTCP.get(ChannelTCP.java:186)
+	at org.eclipse.tcf.core.StreamChannel.read(StreamChannel.java:85)
+	at org.eclipse.tcf.core.AbstractChannel$1.run(AbstractChannel.java:329)
+10:20:40 INFO  : Launching XSCT server: xsct.bat -n  -interactive E:\soc_pio-apb_soc_pio\build\vitis_w25q64\temp_xsdb_launch_script.tcl
+10:20:41 INFO  : XSCT server has started successfully.
+10:20:41 INFO  : Successfully done setting XSCT server connection channel  
+10:20:41 INFO  : plnx-install-location is set to ''
+10:20:41 INFO  : Successfully done setting workspace for the tool. 
+10:20:43 INFO  : Registering command handlers for Vitis TCF services
+10:20:43 INFO  : Successfully done query RDI_DATADIR 
+10:21:29 INFO  : Checking for BSP changes to sync application flags for project 'pio_w25q64'...
+10:21:56 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+10:21:56 INFO  : Jtag cable 'Digilent JTAG-HS1 210512180081' is selected.
+10:21:56 INFO  : 'jtag frequency' command is executed.
+10:21:56 INFO  : Context for 'APU' is selected.
+10:21:56 INFO  : System reset is completed.
+10:21:59 INFO  : 'after 3000' command is executed.
+10:21:59 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS1 210512180081" && level==0} -index 1' command is executed.
+10:22:03 INFO  : FPGA configured successfully with bitstream "E:/soc_pio-apb_soc_pio/build/vitis_w25q64/pio_w25q64/_ide/bitstream/pio_zynq.bit"
+10:22:03 INFO  : Context for 'APU' is selected.
+10:22:03 INFO  : Hardware design information is loaded from 'E:/soc_pio-apb_soc_pio/build/vitis_w25q64/ax7020_pio/export/ax7020_pio/hw/pio_zynq.xsa'.
+10:22:03 INFO  : 'configparams force-mem-access 1' command is executed.
+10:22:03 INFO  : Context for 'APU' is selected.
+10:22:03 INFO  : Sourcing of 'E:/soc_pio-apb_soc_pio/build/vitis_w25q64/pio_w25q64/_ide/psinit/ps7_init.tcl' is done.
+10:22:04 INFO  : 'ps7_init' command is executed.
+10:22:04 INFO  : 'ps7_post_config' command is executed.
+10:22:04 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+10:22:04 INFO  : The application 'E:/soc_pio-apb_soc_pio/build/vitis_w25q64/pio_w25q64/Debug/pio_w25q64.elf' is downloaded to processor 'ps7_cortexa9_0'.
+10:22:04 INFO  : 'configparams force-mem-access 0' command is executed.
+10:22:04 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS1 210512180081" && level==0} -index 1
+fpga -file E:/soc_pio-apb_soc_pio/build/vitis_w25q64/pio_w25q64/_ide/bitstream/pio_zynq.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw E:/soc_pio-apb_soc_pio/build/vitis_w25q64/ax7020_pio/export/ax7020_pio/hw/pio_zynq.xsa -mem-ranges [list {0x40000000 0xbfffffff}]
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source E:/soc_pio-apb_soc_pio/build/vitis_w25q64/pio_w25q64/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow E:/soc_pio-apb_soc_pio/build/vitis_w25q64/pio_w25q64/Debug/pio_w25q64.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+10:22:04 INFO  : Memory regions updated for context APU
+10:22:04 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+10:22:04 INFO  : 'con' command is executed.
+10:22:04 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+10:22:04 INFO  : Launch script is exported to file 'E:\soc_pio-apb_soc_pio\build\vitis_w25q64\.sdk\launch_scripts\single_application_debug\debugger_pio_w25q64-default.tcl'
+10:23:15 INFO  : Disconnected from the channel tcfchan#2.
+10:23:16 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+10:23:16 INFO  : Jtag cable 'Digilent JTAG-HS1 210512180081' is selected.
+10:23:16 INFO  : 'jtag frequency' command is executed.
+10:23:16 INFO  : Context for 'APU' is selected.
+10:23:16 INFO  : System reset is completed.
+10:23:19 INFO  : 'after 3000' command is executed.
+10:23:19 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS1 210512180081" && level==0} -index 1' command is executed.
+10:23:23 INFO  : FPGA configured successfully with bitstream "E:/soc_pio-apb_soc_pio/build/vitis_w25q64/pio_w25q64/_ide/bitstream/pio_zynq.bit"
+10:23:23 INFO  : Context for 'APU' is selected.
+10:23:24 INFO  : Hardware design information is loaded from 'E:/soc_pio-apb_soc_pio/build/vitis_w25q64/ax7020_pio/export/ax7020_pio/hw/pio_zynq.xsa'.
+10:23:24 INFO  : 'configparams force-mem-access 1' command is executed.
+10:23:24 INFO  : Context for 'APU' is selected.
+10:23:24 INFO  : Sourcing of 'E:/soc_pio-apb_soc_pio/build/vitis_w25q64/pio_w25q64/_ide/psinit/ps7_init.tcl' is done.
+10:23:25 INFO  : 'ps7_init' command is executed.
+10:23:25 INFO  : 'ps7_post_config' command is executed.
+10:23:25 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+10:23:25 INFO  : The application 'E:/soc_pio-apb_soc_pio/build/vitis_w25q64/pio_w25q64/Debug/pio_w25q64.elf' is downloaded to processor 'ps7_cortexa9_0'.
+10:23:25 INFO  : 'configparams force-mem-access 0' command is executed.
+10:23:25 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS1 210512180081" && level==0} -index 1
+fpga -file E:/soc_pio-apb_soc_pio/build/vitis_w25q64/pio_w25q64/_ide/bitstream/pio_zynq.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw E:/soc_pio-apb_soc_pio/build/vitis_w25q64/ax7020_pio/export/ax7020_pio/hw/pio_zynq.xsa -mem-ranges [list {0x40000000 0xbfffffff}]
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source E:/soc_pio-apb_soc_pio/build/vitis_w25q64/pio_w25q64/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow E:/soc_pio-apb_soc_pio/build/vitis_w25q64/pio_w25q64/Debug/pio_w25q64.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+10:23:25 INFO  : Memory regions updated for context APU
+10:23:25 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+10:23:25 INFO  : 'con' command is executed.
+10:23:25 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+10:23:25 INFO  : Launch script is exported to file 'E:\soc_pio-apb_soc_pio\build\vitis_w25q64\.sdk\launch_scripts\single_application_debug\debugger_pio_w25q64-default.tcl'
+10:24:13 INFO  : Disconnected from the channel tcfchan#3.
+10:24:14 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+10:24:14 INFO  : Jtag cable 'Digilent JTAG-HS1 210512180081' is selected.
+10:24:14 INFO  : 'jtag frequency' command is executed.
+10:24:14 INFO  : Context for 'APU' is selected.
+10:24:14 INFO  : System reset is completed.
+10:24:17 INFO  : 'after 3000' command is executed.
+10:24:17 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS1 210512180081" && level==0} -index 1' command is executed.
+10:24:21 INFO  : FPGA configured successfully with bitstream "E:/soc_pio-apb_soc_pio/build/vitis_w25q64/pio_w25q64/_ide/bitstream/pio_zynq.bit"
+10:24:21 INFO  : Context for 'APU' is selected.
+10:24:21 INFO  : Hardware design information is loaded from 'E:/soc_pio-apb_soc_pio/build/vitis_w25q64/ax7020_pio/export/ax7020_pio/hw/pio_zynq.xsa'.
+10:24:21 INFO  : 'configparams force-mem-access 1' command is executed.
+10:24:21 INFO  : Context for 'APU' is selected.
+10:24:21 INFO  : Sourcing of 'E:/soc_pio-apb_soc_pio/build/vitis_w25q64/pio_w25q64/_ide/psinit/ps7_init.tcl' is done.
+10:24:21 INFO  : 'ps7_init' command is executed.
+10:24:21 INFO  : 'ps7_post_config' command is executed.
+10:24:21 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+10:24:22 INFO  : The application 'E:/soc_pio-apb_soc_pio/build/vitis_w25q64/pio_w25q64/Debug/pio_w25q64.elf' is downloaded to processor 'ps7_cortexa9_0'.
+10:24:22 INFO  : 'configparams force-mem-access 0' command is executed.
+10:24:22 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS1 210512180081" && level==0} -index 1
+fpga -file E:/soc_pio-apb_soc_pio/build/vitis_w25q64/pio_w25q64/_ide/bitstream/pio_zynq.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw E:/soc_pio-apb_soc_pio/build/vitis_w25q64/ax7020_pio/export/ax7020_pio/hw/pio_zynq.xsa -mem-ranges [list {0x40000000 0xbfffffff}]
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source E:/soc_pio-apb_soc_pio/build/vitis_w25q64/pio_w25q64/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow E:/soc_pio-apb_soc_pio/build/vitis_w25q64/pio_w25q64/Debug/pio_w25q64.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+10:24:22 INFO  : Memory regions updated for context APU
+10:24:22 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+10:24:22 INFO  : 'con' command is executed.
+10:24:22 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+10:24:22 INFO  : Launch script is exported to file 'E:\soc_pio-apb_soc_pio\build\vitis_w25q64\.sdk\launch_scripts\single_application_debug\debugger_pio_w25q64-default.tcl'
+10:50:30 INFO  : Disconnected from the channel tcfchan#4.
+12:36:06 INFO  : Registering command handlers for Vitis TCF services
+12:36:07 INFO  : Result from executing command 'reportApp': {fsblpath=fsbl is not available in the platform., Platform Path=E:/soc_pio-apb_soc_pio/build/vitis_w25q64/ax7020_pio/export/ax7020_pio/ax7020_pio.xpfm, Domain=standalone_a9, platform=ax7020_pio}
+12:36:07 INFO  : Result from executing command 'getDefinitions': {assembler-flags={description=Miscellaneous flags for assembler , props=add set}, build-config={values=Debug,Release, description=Get/set build configuration, props=set}, library-search-path={description=Search path for the libraries added, props=add remove}, compiler-misc={description=Compiler miscellaneous flags, props=add set}, define-compiler-symbols={description=Define symbols. Ex. MYSYMBOL, props=add remove}, compiler-optimization={values=None (-O0), Optimize (-O1), Optimize more (-O2), Optimize most (-O3), Optimize for size (-Os), description=Optimization level, props=set}, libraries={description=Libraries to be added while linking, props=add remove}, undef-compiler-symbols={description=Undefine symbols. Ex. MYSYMBOL, props=add remove}, linker-misc={description=Linker miscellaneous flags, props=add set}, include-path={description=Include path for header files, props=add remove}, linker-script={description=Linker script for linking the program sections, props=set}}
+12:36:07 INFO  : Result from executing command 'getProjects': RemoteSystemsTempFiles;ax7020_pio;pio_w25q64;pio_w25q64_system
+12:36:07 INFO  : Result from executing command 'get': PIO_DEMO_W25Q64
+12:36:07 INFO  : Result from executing command 'reportApp': {fsblpath=fsbl is not available in the platform., Platform Path=E:/soc_pio-apb_soc_pio/build/vitis_w25q64/ax7020_pio/export/ax7020_pio/ax7020_pio.xpfm, Domain=standalone_a9, platform=ax7020_pio}
+12:36:07 INFO  : Result from executing command 'getDefinitions': {assembler-flags={description=Miscellaneous flags for assembler , props=add set}, build-config={values=Debug,Release, description=Get/set build configuration, props=set}, library-search-path={description=Search path for the libraries added, props=add remove}, compiler-misc={description=Compiler miscellaneous flags, props=add set}, define-compiler-symbols={description=Define symbols. Ex. MYSYMBOL, props=add remove}, compiler-optimization={values=None (-O0), Optimize (-O1), Optimize more (-O2), Optimize most (-O3), Optimize for size (-Os), description=Optimization level, props=set}, libraries={description=Libraries to be added while linking, props=add remove}, undef-compiler-symbols={description=Undefine symbols. Ex. MYSYMBOL, props=add remove}, linker-misc={description=Linker miscellaneous flags, props=add set}, include-path={description=Include path for header files, props=add remove}, linker-script={description=Linker script for linking the program sections, props=set}}
+12:36:07 INFO  : Result from executing command 'getProjects': RemoteSystemsTempFiles;ax7020_pio;pio_w25q64;pio_w25q64_system
+12:36:07 INFO  : Result from executing command 'get': null
+12:36:07 INFO  : Result from executing command 'reportApp': {fsblpath=fsbl is not available in the platform., Platform Path=E:/soc_pio-apb_soc_pio/build/vitis_w25q64/ax7020_pio/export/ax7020_pio/ax7020_pio.xpfm, Domain=standalone_a9, platform=ax7020_pio}
+12:36:08 INFO  : Result from executing command 'getDefinitions': {assembler-flags={description=Miscellaneous flags for assembler , props=add set}, build-config={values=Debug,Release, description=Get/set build configuration, props=set}, library-search-path={description=Search path for the libraries added, props=add remove}, compiler-misc={description=Compiler miscellaneous flags, props=add set}, define-compiler-symbols={description=Define symbols. Ex. MYSYMBOL, props=add remove}, compiler-optimization={values=None (-O0), Optimize (-O1), Optimize more (-O2), Optimize most (-O3), Optimize for size (-Os), description=Optimization level, props=set}, libraries={description=Libraries to be added while linking, props=add remove}, undef-compiler-symbols={description=Undefine symbols. Ex. MYSYMBOL, props=add remove}, linker-misc={description=Linker miscellaneous flags, props=add set}, include-path={description=Include path for header files, props=add remove}, linker-script={description=Linker script for linking the program sections, props=set}}
+12:36:08 INFO  : Result from executing command 'getProjects': RemoteSystemsTempFiles;ax7020_pio;pio_w25q64;pio_w25q64_system
+12:36:08 INFO  : Result from executing command 'add': null
+12:36:08 ERROR : xsct server communication channel has closed unexpectedly.
+java.net.SocketException: Connection reset
+	at java.base/java.net.SocketInputStream.read(Unknown Source)
+	at java.base/java.net.SocketInputStream.read(Unknown Source)
+	at java.base/java.io.BufferedInputStream.read1(Unknown Source)
+	at java.base/java.io.BufferedInputStream.read(Unknown Source)
+	at java.base/java.io.FilterInputStream.read(Unknown Source)
+	at org.eclipse.tcf.core.ChannelTCP.get(ChannelTCP.java:186)
+	at org.eclipse.tcf.core.StreamChannel.read(StreamChannel.java:85)
+	at org.eclipse.tcf.core.AbstractChannel$1.run(AbstractChannel.java:329)
+12:37:21 INFO  : Registering command handlers for Vitis TCF services
+12:37:22 INFO  : Result from executing command 'reportApp': {fsblpath=fsbl is not available in the platform., Platform Path=E:/soc_pio-apb_soc_pio/build/vitis_w25q64/ax7020_pio/export/ax7020_pio/ax7020_pio.xpfm, Domain=standalone_a9, platform=ax7020_pio}
+12:37:22 INFO  : Result from executing command 'getDefinitions': {assembler-flags={description=Miscellaneous flags for assembler , props=add set}, build-config={values=Debug,Release, description=Get/set build configuration, props=set}, library-search-path={description=Search path for the libraries added, props=add remove}, compiler-misc={description=Compiler miscellaneous flags, props=add set}, define-compiler-symbols={description=Define symbols. Ex. MYSYMBOL, props=add remove}, compiler-optimization={values=None (-O0), Optimize (-O1), Optimize more (-O2), Optimize most (-O3), Optimize for size (-Os), description=Optimization level, props=set}, libraries={description=Libraries to be added while linking, props=add remove}, undef-compiler-symbols={description=Undefine symbols. Ex. MYSYMBOL, props=add remove}, linker-misc={description=Linker miscellaneous flags, props=add set}, include-path={description=Include path for header files, props=add remove}, linker-script={description=Linker script for linking the program sections, props=set}}
+12:37:22 INFO  : Result from executing command 'getProjects': RemoteSystemsTempFiles;ax7020_pio;pio_w25q64;pio_w25q64_system
+12:37:22 INFO  : Result from executing command 'get': PIO_DEMO_W25Q64
+12:37:22 INFO  : Result from executing command 'reportApp': {fsblpath=fsbl is not available in the platform., Platform Path=E:/soc_pio-apb_soc_pio/build/vitis_w25q64/ax7020_pio/export/ax7020_pio/ax7020_pio.xpfm, Domain=standalone_a9, platform=ax7020_pio}
+12:37:22 INFO  : Result from executing command 'getDefinitions': {assembler-flags={description=Miscellaneous flags for assembler , props=add set}, build-config={values=Debug,Release, description=Get/set build configuration, props=set}, library-search-path={description=Search path for the libraries added, props=add remove}, compiler-misc={description=Compiler miscellaneous flags, props=add set}, define-compiler-symbols={description=Define symbols. Ex. MYSYMBOL, props=add remove}, compiler-optimization={values=None (-O0), Optimize (-O1), Optimize more (-O2), Optimize most (-O3), Optimize for size (-Os), description=Optimization level, props=set}, libraries={description=Libraries to be added while linking, props=add remove}, undef-compiler-symbols={description=Undefine symbols. Ex. MYSYMBOL, props=add remove}, linker-misc={description=Linker miscellaneous flags, props=add set}, include-path={description=Include path for header files, props=add remove}, linker-script={description=Linker script for linking the program sections, props=set}}
+12:37:22 INFO  : Result from executing command 'getProjects': RemoteSystemsTempFiles;ax7020_pio;pio_w25q64;pio_w25q64_system
+12:37:22 INFO  : Result from executing command 'get': E:/soc_pio-apb_soc_pio/build/pio_generated
+12:37:22 INFO  : plnx-install-location is set to ''
+12:37:57 INFO  : Checking for BSP changes to sync application flags for project 'pio_w25q64'...
+12:38:05 ERROR : xsct server communication channel has closed unexpectedly.
+java.net.SocketException: Connection reset
+	at java.base/java.net.SocketInputStream.read(Unknown Source)
+	at java.base/java.net.SocketInputStream.read(Unknown Source)
+	at java.base/java.io.BufferedInputStream.read1(Unknown Source)
+	at java.base/java.io.BufferedInputStream.read(Unknown Source)
+	at java.base/java.io.FilterInputStream.read(Unknown Source)
+	at org.eclipse.tcf.core.ChannelTCP.get(ChannelTCP.java:186)
+	at org.eclipse.tcf.core.StreamChannel.read(StreamChannel.java:85)
+	at org.eclipse.tcf.core.AbstractChannel$1.run(AbstractChannel.java:329)
+13:57:48 INFO  : Launching XSCT server: xsct.bat -n  -interactive E:\soc_pio-apb_soc_pio\build\vitis_w25q64\temp_xsdb_launch_script.tcl
+13:57:52 INFO  : XSCT server has started successfully.
+13:57:52 INFO  : plnx-install-location is set to ''
+13:57:52 INFO  : Successfully done setting XSCT server connection channel  
+13:57:52 INFO  : Successfully done setting workspace for the tool. 
+13:57:57 INFO  : Registering command handlers for Vitis TCF services
+13:57:59 INFO  : Successfully done query RDI_DATADIR 
+13:59:10 INFO  : Checking for BSP changes to sync application flags for project 'pio_w25q64'...
+14:00:07 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+14:00:07 INFO  : Jtag cable 'Digilent JTAG-HS1 210512180081' is selected.
+14:00:07 INFO  : 'jtag frequency' command is executed.
+14:00:07 INFO  : Context for 'APU' is selected.
+14:00:07 INFO  : System reset is completed.
+14:00:10 INFO  : 'after 3000' command is executed.
+14:00:11 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS1 210512180081" && level==0} -index 1' command is executed.
+14:00:14 INFO  : FPGA configured successfully with bitstream "E:/soc_pio-apb_soc_pio/build/vitis_w25q64/pio_w25q64/_ide/bitstream/pio_zynq.bit"
+14:00:14 INFO  : Context for 'APU' is selected.
+14:00:14 INFO  : Hardware design information is loaded from 'E:/soc_pio-apb_soc_pio/build/vitis_w25q64/ax7020_pio/export/ax7020_pio/hw/pio_zynq.xsa'.
+14:00:14 INFO  : 'configparams force-mem-access 1' command is executed.
+14:00:14 INFO  : Context for 'APU' is selected.
+14:00:14 INFO  : Sourcing of 'E:/soc_pio-apb_soc_pio/build/vitis_w25q64/pio_w25q64/_ide/psinit/ps7_init.tcl' is done.
+14:00:15 INFO  : 'ps7_init' command is executed.
+14:00:15 INFO  : 'ps7_post_config' command is executed.
+14:00:15 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+14:00:16 INFO  : The application 'E:/soc_pio-apb_soc_pio/build/vitis_w25q64/pio_w25q64/Debug/pio_w25q64.elf' is downloaded to processor 'ps7_cortexa9_0'.
+14:00:16 INFO  : 'configparams force-mem-access 0' command is executed.
+14:00:16 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS1 210512180081" && level==0} -index 1
+fpga -file E:/soc_pio-apb_soc_pio/build/vitis_w25q64/pio_w25q64/_ide/bitstream/pio_zynq.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw E:/soc_pio-apb_soc_pio/build/vitis_w25q64/ax7020_pio/export/ax7020_pio/hw/pio_zynq.xsa -mem-ranges [list {0x40000000 0xbfffffff}]
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source E:/soc_pio-apb_soc_pio/build/vitis_w25q64/pio_w25q64/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow E:/soc_pio-apb_soc_pio/build/vitis_w25q64/pio_w25q64/Debug/pio_w25q64.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+14:00:16 INFO  : Memory regions updated for context APU
+14:00:16 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+14:00:16 INFO  : 'con' command is executed.
+14:00:16 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+14:00:16 INFO  : Launch script is exported to file 'E:\soc_pio-apb_soc_pio\build\vitis_w25q64\.sdk\launch_scripts\single_application_debug\debugger_pio_w25q64-default.tcl'
+14:02:17 INFO  : Disconnected from the channel tcfchan#2.

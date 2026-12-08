@@ -1,0 +1,20 @@
+.program spi_flash_mode0
+.pio_version 0
+.side_set 1
+
+    set pins, 1       side 0     ; CSn idle high
+.wrap_target
+    pull block        side 0     ; first TX word is the frame byte count minus one
+    mov y, osr        side 0
+    set pins, 0       side 0 [1] ; assert CSn for the entire frame
+next_byte:
+    pull block        side 0     ; TX byte in bits [31:24]
+    set x, 7          side 0
+bitloop:
+    out pins, 1       side 0 [1]
+    in pins, 1        side 1     ; autopush one byte after eight samples
+    jmp x--, bitloop  side 1
+    nop               side 0 [1]
+    jmp y--, next_byte side 0
+    set pins, 1       side 0 [1] ; latch the complete flash command
+.wrap

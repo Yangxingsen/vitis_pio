@@ -1,0 +1,34 @@
+2026-12-07T18:24:34.345104800255-18:24:34 **** Build of configuration Debug for project pio_spi ****
+000-make all 
+000-make --no-print-directory pre-build
+000-a9-linaro-pre-build-step
+000-' '
+000-make --no-print-directory main-build
+000-'Building file: ../src/main.c'
+000-'Invoking: ARM v7 gcc compiler'
+000-arm-none-eabi-gcc -DPIO_DEMO_SPI -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IE:/soc_pio-apb_soc_pio/build/vitis_ws/ax7020_pio/export/ax7020_pio/sw/ax7020_pio/standalone_a9/bspinclude/include -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+000-'Finished building: ../src/main.c'
+000-' '
+000-'Building file: ../src/pio.c'
+000-'Invoking: ARM v7 gcc compiler'
+000-arm-none-eabi-gcc -DPIO_DEMO_SPI -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/pio.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IE:/soc_pio-apb_soc_pio/build/vitis_ws/ax7020_pio/export/ax7020_pio/sw/ax7020_pio/standalone_a9/bspinclude/include -MMD -MP -MF"src/pio.d" -MT"src/pio.o" -o "src/pio.o" "../src/pio.c"
+000-In file included from ../src/pio.c:6:
+000/ax7020_pio/export/ax7020_pio/sw/ax7020_pio/standalone_a9/bspinclude/include/xtime_l.h85-1-1#pragma message: For the sleep routines, Global timer is being used0-E:/soc_pio-apb_soc_pio/build/vitis_ws/ax7020_pio/export/ax7020_pio/sw/ax7020_pio/standalone_a9/bspinclude/include/xtime_l.h:85:9: note: #pragma message: For the sleep routines, Global timer is being used
+000- #pragma message ("For the sleep routines, Global timer is being used")
+000-         ^~~~~~~
+000-'Finished building: ../src/pio.c'
+000-' '
+000-'Building target: pio_spi.elf'
+000-'Invoking: ARM v7 gcc linker'
+000-arm-none-eabi-gcc -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -Wl,-build-id=none -specs=Xilinx.spec -Wl,-T -Wl,../src/lscript.ld -LE:/soc_pio-apb_soc_pio/build/vitis_ws/ax7020_pio/export/ax7020_pio/sw/ax7020_pio/standalone_a9/bsplib/lib -o "pio_spi.elf"  ./src/main.o ./src/pio.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group
+000-'Finished building target: pio_spi.elf'
+000-' '
+000-'Invoking: ARM v7 Print Size'
+000-arm-none-eabi-size pio_spi.elf  |tee "pio_spi.elf.size"
+000-   text	   data	    bss	    dec	    hex	filename
+000-  36472	   1552	  23264	  61288	   ef68	pio_spi.elf
+000-'Finished building: pio_spi.elf.size'
+000-' '
+00255-
+18:24:37 Build Finished (took 3s.30ms)
+

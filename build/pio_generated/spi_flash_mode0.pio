@@ -1,0 +1,20 @@
+.program spi_flash_mode0
+.pio_version 0
+.side_set 1
+
+    set pins, 1 side 0
+.wrap_target
+    pull block side 0
+    mov y, osr side 0
+    set pins, 0 side 0 [1]
+next_byte:
+    pull block side 0
+    set x, 7 side 0
+bitloop:
+    out pins, 1 side 0 [1]
+    in pins, 1 side 1
+    jmp x--, bitloop side 1
+    nop side 0 [1]
+    jmp y--, next_byte side 0
+    set pins, 1 side 0 [1]
+.wrap

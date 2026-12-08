@@ -1,0 +1,560 @@
+#-----------------------------------------------------------
+# Vivado v2019.2 (64-bit)
+# SW Build 2708876 on Wed Nov  6 21:40:23 MST 2019
+# IP Build 2700528 on Thu Nov  7 00:09:20 MST 2019
+# Start of session at: Mon Dec  7 12:23:38 2026
+# Process ID: 11892
+# Current directory: E:/soc_pio-apb_soc_pio/build
+# Command line: vivado.exe -mode batch -source E:\soc_pio-apb_soc_pio\vivado\create_project.tcl -nojournal -log create_pio.log
+# Log file: E:/soc_pio-apb_soc_pio/build/create_pio.log
+# Journal file: 
+#-----------------------------------------------------------
+source {E:\soc_pio-apb_soc_pio\vivado\create_project.tcl}
+# set root [file normalize [file join [file dirname [info script]] ..]]
+# set project_dir [file join $root build pio_zynq]
+# set project_file [file join $project_dir pio_zynq.xpr]
+# set bd_name pio_system
+# set top pio_system_wrapper
+# if {[file exists $project_file]} {
+#     open_project $project_file
+# } else {
+#     create_project pio_zynq $project_dir -part xc7z020clg400-2
+#     set_property target_language Verilog [current_project]
+# }
+Scanning sources...
+Finished scanning sources
+# set manifest [open [file join $root rtl pio_core.f] r]
+# set core_sources [split [string trim [read $manifest]] "\n"]
+# close $manifest
+# foreach source [concat $core_sources rtl/pio_axi_lite.v] {
+#     set path [file join $root [string trim $source]]
+#     if {[llength [get_files -quiet $path]] == 0} {
+#         add_files -norecurse $path
+#     }
+# }
+# set xdc [file join $root constraints ax7020_pio.xdc]
+# if {[llength [get_files -quiet $xdc]] == 0} {
+#     add_files -fileset constrs_1 -norecurse $xdc
+# }
+# if {[llength [get_files -quiet $bd_name.bd]] > 0} {
+#     open_bd_design [get_files $bd_name.bd]
+# } else {
+#     create_bd_design $bd_name
+# }
+Successfully read diagram <pio_system> from BD file <E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/pio_system.bd>
+# if {[llength [get_bd_cells -quiet pio_axi_0]] == 0} {
+#     set_property top pio_axi_lite [get_filesets sources_1]
+#     update_compile_order -fileset sources_1
+#     set ps [create_bd_cell -type ip -vlnv xilinx.com:ip:processing_system7:5.5 ps7]
+#     source [file join $root vivado ax7020_ps.tcl]
+#     configure_ax7020_ps $ps
+# 
+#     set axi [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_interconnect:2.1 pio_axi_bus]
+#     set_property -dict [list CONFIG.NUM_SI {1} CONFIG.NUM_MI {1}] $axi
+#     create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:5.0 pio_reset
+#     set lock [create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 fclk_locked]
+#     set_property CONFIG.CONST_VAL {1} $lock
+#     create_bd_cell -type module -reference pio_axi_lite pio_axi_0
+# 
+#     create_bd_intf_port -mode Master -vlnv xilinx.com:interface:ddrx_rtl:1.0 DDR
+#     create_bd_intf_port -mode Master -vlnv xilinx.com:display_processing_system7:fixedio_rtl:1.0 FIXED_IO
+#     connect_bd_intf_net [get_bd_intf_ports DDR] [get_bd_intf_pins ps7/DDR]
+#     connect_bd_intf_net [get_bd_intf_ports FIXED_IO] [get_bd_intf_pins ps7/FIXED_IO]
+#     connect_bd_intf_net [get_bd_intf_pins ps7/M_AXI_GP0] [get_bd_intf_pins pio_axi_bus/S00_AXI]
+#     connect_bd_intf_net [get_bd_intf_pins pio_axi_bus/M00_AXI] [get_bd_intf_pins pio_axi_0/S_AXI]
+# 
+#     connect_bd_net [get_bd_pins ps7/FCLK_CLK0] [get_bd_pins ps7/M_AXI_GP0_ACLK] \
+#         [get_bd_pins pio_axi_bus/ACLK] [get_bd_pins pio_axi_bus/S00_ACLK] \
+#         [get_bd_pins pio_axi_bus/M00_ACLK] [get_bd_pins pio_axi_0/s_axi_aclk] \
+#         [get_bd_pins pio_reset/slowest_sync_clk]
+#     connect_bd_net [get_bd_pins ps7/FCLK_RESET0_N] [get_bd_pins pio_reset/ext_reset_in]
+#     connect_bd_net [get_bd_pins fclk_locked/dout] [get_bd_pins pio_reset/dcm_locked]
+#     connect_bd_net [get_bd_pins pio_reset/interconnect_aresetn] [get_bd_pins pio_axi_bus/ARESETN]
+#     connect_bd_net [get_bd_pins pio_reset/peripheral_aresetn] \
+#         [get_bd_pins pio_axi_bus/S00_ARESETN] [get_bd_pins pio_axi_bus/M00_ARESETN] \
+#         [get_bd_pins pio_axi_0/s_axi_aresetn]
+# 
+#     create_bd_port -dir IO -from 3 -to 0 pio_gpio
+#     connect_bd_net [get_bd_ports pio_gpio] [get_bd_pins pio_axi_0/pio_gpio]
+#     connect_bd_net [get_bd_pins pio_axi_0/irq] [get_bd_pins ps7/IRQ_F2P]
+# 
+#     set pio_segment [get_bd_addr_segs -quiet pio_axi_0/S_AXI/*]
+#     if {[llength $pio_segment] != 1} {
+#         error "Expected one address segment for pio_axi_0/S_AXI, got '$pio_segment'"
+#     }
+#     assign_bd_address -offset 0x43C00000 -range 0x00001000 \
+#         -target_address_space [get_bd_addr_spaces ps7/Data] $pio_segment -force
+# 
+#     validate_bd_design
+#     save_bd_design
+#     set wrapper [make_wrapper -files [get_files $bd_name.bd] -top]
+#     add_files -norecurse $wrapper
+#     set_property top $top [get_filesets sources_1]
+#     generate_target all [get_files $bd_name.bd]
+#     update_compile_order -fileset sources_1
+# }
+WARNING: [BD 41-176] The physical port 'S_AXI_GP2_rd_socket' specified in the portmap, is not found on the block! 
+WARNING: [BD 41-176] The physical port 'S_AXI_GP2_wr_socket' specified in the portmap, is not found on the block! 
+WARNING: [BD 41-176] The physical port 'S_AXI_GP3_rd_socket' specified in the portmap, is not found on the block! 
+WARNING: [BD 41-176] The physical port 'S_AXI_GP3_wr_socket' specified in the portmap, is not found on the block! 
+## proc configure_ax7020_ps {ps} {
+##   set_property -dict [ list \
+##    CONFIG.PCW_ACT_APU_PERIPHERAL_FREQMHZ {666.666687} \
+##    CONFIG.PCW_ACT_CAN_PERIPHERAL_FREQMHZ {10.000000} \
+##    CONFIG.PCW_ACT_DCI_PERIPHERAL_FREQMHZ {10.158730} \
+##    CONFIG.PCW_ACT_ENET0_PERIPHERAL_FREQMHZ {125.000000} \
+##    CONFIG.PCW_ACT_ENET1_PERIPHERAL_FREQMHZ {10.000000} \
+##    CONFIG.PCW_ACT_FPGA0_PERIPHERAL_FREQMHZ {50.000000} \
+##    CONFIG.PCW_ACT_FPGA1_PERIPHERAL_FREQMHZ {10.000000} \
+##    CONFIG.PCW_ACT_FPGA2_PERIPHERAL_FREQMHZ {10.000000} \
+##    CONFIG.PCW_ACT_FPGA3_PERIPHERAL_FREQMHZ {10.000000} \
+##    CONFIG.PCW_ACT_PCAP_PERIPHERAL_FREQMHZ {200.000000} \
+##    CONFIG.PCW_ACT_QSPI_PERIPHERAL_FREQMHZ {200.000000} \
+##    CONFIG.PCW_ACT_SDIO_PERIPHERAL_FREQMHZ {100.000000} \
+##    CONFIG.PCW_ACT_SMC_PERIPHERAL_FREQMHZ {10.000000} \
+##    CONFIG.PCW_ACT_SPI_PERIPHERAL_FREQMHZ {10.000000} \
+##    CONFIG.PCW_ACT_TPIU_PERIPHERAL_FREQMHZ {200.000000} \
+##    CONFIG.PCW_ACT_TTC0_CLK0_PERIPHERAL_FREQMHZ {111.111115} \
+##    CONFIG.PCW_ACT_TTC0_CLK1_PERIPHERAL_FREQMHZ {111.111115} \
+##    CONFIG.PCW_ACT_TTC0_CLK2_PERIPHERAL_FREQMHZ {111.111115} \
+##    CONFIG.PCW_ACT_TTC1_CLK0_PERIPHERAL_FREQMHZ {111.111115} \
+##    CONFIG.PCW_ACT_TTC1_CLK1_PERIPHERAL_FREQMHZ {111.111115} \
+##    CONFIG.PCW_ACT_TTC1_CLK2_PERIPHERAL_FREQMHZ {111.111115} \
+##    CONFIG.PCW_ACT_UART_PERIPHERAL_FREQMHZ {100.000000} \
+##    CONFIG.PCW_ACT_WDT_PERIPHERAL_FREQMHZ {111.111115} \
+##    CONFIG.PCW_ARMPLL_CTRL_FBDIV {40} \
+##    CONFIG.PCW_CAN_PERIPHERAL_DIVISOR0 {1} \
+##    CONFIG.PCW_CAN_PERIPHERAL_DIVISOR1 {1} \
+##    CONFIG.PCW_CLK0_FREQ {50000000} \
+##    CONFIG.PCW_CLK1_FREQ {10000000} \
+##    CONFIG.PCW_CLK2_FREQ {10000000} \
+##    CONFIG.PCW_CLK3_FREQ {10000000} \
+##    CONFIG.PCW_CPU_CPU_PLL_FREQMHZ {1333.333} \
+##    CONFIG.PCW_CPU_PERIPHERAL_DIVISOR0 {2} \
+##    CONFIG.PCW_DCI_PERIPHERAL_DIVISOR0 {15} \
+##    CONFIG.PCW_DCI_PERIPHERAL_DIVISOR1 {7} \
+##    CONFIG.PCW_DDRPLL_CTRL_FBDIV {32} \
+##    CONFIG.PCW_DDR_DDR_PLL_FREQMHZ {1066.667} \
+##    CONFIG.PCW_DDR_PERIPHERAL_DIVISOR0 {2} \
+##    CONFIG.PCW_DDR_RAM_HIGHADDR {0x3FFFFFFF} \
+##    CONFIG.PCW_ENET0_ENET0_IO {MIO 16 .. 27} \
+##    CONFIG.PCW_ENET0_GRP_MDIO_ENABLE {1} \
+##    CONFIG.PCW_ENET0_GRP_MDIO_IO {MIO 52 .. 53} \
+##    CONFIG.PCW_ENET0_PERIPHERAL_CLKSRC {IO PLL} \
+##    CONFIG.PCW_ENET0_PERIPHERAL_DIVISOR0 {8} \
+##    CONFIG.PCW_ENET0_PERIPHERAL_DIVISOR1 {1} \
+##    CONFIG.PCW_ENET0_PERIPHERAL_ENABLE {1} \
+##    CONFIG.PCW_ENET0_PERIPHERAL_FREQMHZ {1000 Mbps} \
+##    CONFIG.PCW_ENET0_RESET_ENABLE {0} \
+##    CONFIG.PCW_ENET1_PERIPHERAL_DIVISOR0 {1} \
+##    CONFIG.PCW_ENET1_PERIPHERAL_DIVISOR1 {1} \
+##    CONFIG.PCW_ENET1_RESET_ENABLE {0} \
+##    CONFIG.PCW_ENET_RESET_ENABLE {1} \
+##    CONFIG.PCW_ENET_RESET_SELECT {Share reset pin} \
+##    CONFIG.PCW_EN_EMIO_CD_SDIO0 {0} \
+##    CONFIG.PCW_EN_EMIO_ENET0 {0} \
+##    CONFIG.PCW_EN_EMIO_GPIO {0} \
+##    CONFIG.PCW_EN_ENET0 {1} \
+##    CONFIG.PCW_EN_GPIO {1} \
+##    CONFIG.PCW_EN_QSPI {1} \
+##    CONFIG.PCW_EN_SDIO0 {1} \
+##    CONFIG.PCW_EN_UART1 {1} \
+##    CONFIG.PCW_EN_USB0 {1} \
+##    CONFIG.PCW_FCLK0_PERIPHERAL_DIVISOR0 {5} \
+##    CONFIG.PCW_FCLK0_PERIPHERAL_DIVISOR1 {4} \
+##    CONFIG.PCW_FCLK1_PERIPHERAL_DIVISOR0 {1} \
+##    CONFIG.PCW_FCLK1_PERIPHERAL_DIVISOR1 {1} \
+##    CONFIG.PCW_FCLK2_PERIPHERAL_DIVISOR0 {1} \
+##    CONFIG.PCW_FCLK2_PERIPHERAL_DIVISOR1 {1} \
+##    CONFIG.PCW_FCLK3_PERIPHERAL_DIVISOR0 {1} \
+##    CONFIG.PCW_FCLK3_PERIPHERAL_DIVISOR1 {1} \
+##    CONFIG.PCW_FPGA_FCLK0_ENABLE {1} \
+##    CONFIG.PCW_FPGA_FCLK1_ENABLE {0} \
+##    CONFIG.PCW_FPGA_FCLK2_ENABLE {0} \
+##    CONFIG.PCW_FPGA_FCLK3_ENABLE {0} \
+##    CONFIG.PCW_GPIO_EMIO_GPIO_ENABLE {0} \
+##    CONFIG.PCW_GPIO_EMIO_GPIO_IO {<Select>} \
+##    CONFIG.PCW_GPIO_EMIO_GPIO_WIDTH {64} \
+##    CONFIG.PCW_GPIO_MIO_GPIO_ENABLE {1} \
+##    CONFIG.PCW_GPIO_MIO_GPIO_IO {MIO} \
+##    CONFIG.PCW_I2C0_RESET_ENABLE {0} \
+##    CONFIG.PCW_I2C1_RESET_ENABLE {0} \
+##    CONFIG.PCW_I2C_PERIPHERAL_FREQMHZ {25} \
+##    CONFIG.PCW_I2C_RESET_ENABLE {1} \
+##    CONFIG.PCW_IOPLL_CTRL_FBDIV {30} \
+##    CONFIG.PCW_IO_IO_PLL_FREQMHZ {1000.000} \
+##    CONFIG.PCW_MIO_0_DIRECTION {inout} \
+##    CONFIG.PCW_MIO_0_IOTYPE {LVCMOS 3.3V} \
+##    CONFIG.PCW_MIO_0_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_0_SLEW {slow} \
+##    CONFIG.PCW_MIO_10_DIRECTION {inout} \
+##    CONFIG.PCW_MIO_10_IOTYPE {LVCMOS 3.3V} \
+##    CONFIG.PCW_MIO_10_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_10_SLEW {slow} \
+##    CONFIG.PCW_MIO_11_DIRECTION {inout} \
+##    CONFIG.PCW_MIO_11_IOTYPE {LVCMOS 3.3V} \
+##    CONFIG.PCW_MIO_11_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_11_SLEW {slow} \
+##    CONFIG.PCW_MIO_12_DIRECTION {inout} \
+##    CONFIG.PCW_MIO_12_IOTYPE {LVCMOS 3.3V} \
+##    CONFIG.PCW_MIO_12_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_12_SLEW {slow} \
+##    CONFIG.PCW_MIO_13_DIRECTION {inout} \
+##    CONFIG.PCW_MIO_13_IOTYPE {LVCMOS 3.3V} \
+##    CONFIG.PCW_MIO_13_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_13_SLEW {slow} \
+##    CONFIG.PCW_MIO_14_DIRECTION {inout} \
+##    CONFIG.PCW_MIO_14_IOTYPE {LVCMOS 3.3V} \
+##    CONFIG.PCW_MIO_14_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_14_SLEW {slow} \
+##    CONFIG.PCW_MIO_15_DIRECTION {inout} \
+##    CONFIG.PCW_MIO_15_IOTYPE {LVCMOS 3.3V} \
+##    CONFIG.PCW_MIO_15_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_15_SLEW {slow} \
+##    CONFIG.PCW_MIO_16_DIRECTION {out} \
+##    CONFIG.PCW_MIO_16_IOTYPE {HSTL 1.8V} \
+##    CONFIG.PCW_MIO_16_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_16_SLEW {fast} \
+##    CONFIG.PCW_MIO_17_DIRECTION {out} \
+##    CONFIG.PCW_MIO_17_IOTYPE {HSTL 1.8V} \
+##    CONFIG.PCW_MIO_17_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_17_SLEW {fast} \
+##    CONFIG.PCW_MIO_18_DIRECTION {out} \
+##    CONFIG.PCW_MIO_18_IOTYPE {HSTL 1.8V} \
+##    CONFIG.PCW_MIO_18_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_18_SLEW {fast} \
+##    CONFIG.PCW_MIO_19_DIRECTION {out} \
+##    CONFIG.PCW_MIO_19_IOTYPE {HSTL 1.8V} \
+##    CONFIG.PCW_MIO_19_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_19_SLEW {fast} \
+##    CONFIG.PCW_MIO_1_DIRECTION {out} \
+##    CONFIG.PCW_MIO_1_IOTYPE {LVCMOS 3.3V} \
+##    CONFIG.PCW_MIO_1_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_1_SLEW {slow} \
+##    CONFIG.PCW_MIO_20_DIRECTION {out} \
+##    CONFIG.PCW_MIO_20_IOTYPE {HSTL 1.8V} \
+##    CONFIG.PCW_MIO_20_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_20_SLEW {fast} \
+##    CONFIG.PCW_MIO_21_DIRECTION {out} \
+##    CONFIG.PCW_MIO_21_IOTYPE {HSTL 1.8V} \
+##    CONFIG.PCW_MIO_21_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_21_SLEW {fast} \
+##    CONFIG.PCW_MIO_22_DIRECTION {in} \
+##    CONFIG.PCW_MIO_22_IOTYPE {HSTL 1.8V} \
+##    CONFIG.PCW_MIO_22_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_22_SLEW {fast} \
+##    CONFIG.PCW_MIO_23_DIRECTION {in} \
+##    CONFIG.PCW_MIO_23_IOTYPE {HSTL 1.8V} \
+##    CONFIG.PCW_MIO_23_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_23_SLEW {fast} \
+##    CONFIG.PCW_MIO_24_DIRECTION {in} \
+##    CONFIG.PCW_MIO_24_IOTYPE {HSTL 1.8V} \
+##    CONFIG.PCW_MIO_24_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_24_SLEW {fast} \
+##    CONFIG.PCW_MIO_25_DIRECTION {in} \
+##    CONFIG.PCW_MIO_25_IOTYPE {HSTL 1.8V} \
+##    CONFIG.PCW_MIO_25_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_25_SLEW {fast} \
+##    CONFIG.PCW_MIO_26_DIRECTION {in} \
+##    CONFIG.PCW_MIO_26_IOTYPE {HSTL 1.8V} \
+##    CONFIG.PCW_MIO_26_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_26_SLEW {fast} \
+##    CONFIG.PCW_MIO_27_DIRECTION {in} \
+##    CONFIG.PCW_MIO_27_IOTYPE {HSTL 1.8V} \
+##    CONFIG.PCW_MIO_27_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_27_SLEW {fast} \
+##    CONFIG.PCW_MIO_28_DIRECTION {inout} \
+##    CONFIG.PCW_MIO_28_IOTYPE {LVCMOS 1.8V} \
+##    CONFIG.PCW_MIO_28_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_28_SLEW {slow} \
+##    CONFIG.PCW_MIO_29_DIRECTION {in} \
+##    CONFIG.PCW_MIO_29_IOTYPE {LVCMOS 1.8V} \
+##    CONFIG.PCW_MIO_29_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_29_SLEW {slow} \
+##    CONFIG.PCW_MIO_2_DIRECTION {inout} \
+##    CONFIG.PCW_MIO_2_IOTYPE {LVCMOS 3.3V} \
+##    CONFIG.PCW_MIO_2_PULLUP {disabled} \
+##    CONFIG.PCW_MIO_2_SLEW {slow} \
+##    CONFIG.PCW_MIO_30_DIRECTION {out} \
+##    CONFIG.PCW_MIO_30_IOTYPE {LVCMOS 1.8V} \
+##    CONFIG.PCW_MIO_30_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_30_SLEW {slow} \
+##    CONFIG.PCW_MIO_31_DIRECTION {in} \
+##    CONFIG.PCW_MIO_31_IOTYPE {LVCMOS 1.8V} \
+##    CONFIG.PCW_MIO_31_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_31_SLEW {slow} \
+##    CONFIG.PCW_MIO_32_DIRECTION {inout} \
+##    CONFIG.PCW_MIO_32_IOTYPE {LVCMOS 1.8V} \
+##    CONFIG.PCW_MIO_32_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_32_SLEW {slow} \
+##    CONFIG.PCW_MIO_33_DIRECTION {inout} \
+##    CONFIG.PCW_MIO_33_IOTYPE {LVCMOS 1.8V} \
+##    CONFIG.PCW_MIO_33_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_33_SLEW {slow} \
+##    CONFIG.PCW_MIO_34_DIRECTION {inout} \
+##    CONFIG.PCW_MIO_34_IOTYPE {LVCMOS 1.8V} \
+##    CONFIG.PCW_MIO_34_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_34_SLEW {slow} \
+##    CONFIG.PCW_MIO_35_DIRECTION {inout} \
+##    CONFIG.PCW_MIO_35_IOTYPE {LVCMOS 1.8V} \
+##    CONFIG.PCW_MIO_35_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_35_SLEW {slow} \
+##    CONFIG.PCW_MIO_36_DIRECTION {in} \
+##    CONFIG.PCW_MIO_36_IOTYPE {LVCMOS 1.8V} \
+##    CONFIG.PCW_MIO_36_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_36_SLEW {slow} \
+##    CONFIG.PCW_MIO_37_DIRECTION {inout} \
+##    CONFIG.PCW_MIO_37_IOTYPE {LVCMOS 1.8V} \
+##    CONFIG.PCW_MIO_37_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_37_SLEW {slow} \
+##    CONFIG.PCW_MIO_38_DIRECTION {inout} \
+##    CONFIG.PCW_MIO_38_IOTYPE {LVCMOS 1.8V} \
+##    CONFIG.PCW_MIO_38_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_38_SLEW {slow} \
+##    CONFIG.PCW_MIO_39_DIRECTION {inout} \
+##    CONFIG.PCW_MIO_39_IOTYPE {LVCMOS 1.8V} \
+##    CONFIG.PCW_MIO_39_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_39_SLEW {slow} \
+##    CONFIG.PCW_MIO_3_DIRECTION {inout} \
+##    CONFIG.PCW_MIO_3_IOTYPE {LVCMOS 3.3V} \
+##    CONFIG.PCW_MIO_3_PULLUP {disabled} \
+##    CONFIG.PCW_MIO_3_SLEW {slow} \
+##    CONFIG.PCW_MIO_40_DIRECTION {inout} \
+##    CONFIG.PCW_MIO_40_IOTYPE {LVCMOS 1.8V} \
+##    CONFIG.PCW_MIO_40_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_40_SLEW {slow} \
+##    CONFIG.PCW_MIO_41_DIRECTION {inout} \
+##    CONFIG.PCW_MIO_41_IOTYPE {LVCMOS 1.8V} \
+##    CONFIG.PCW_MIO_41_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_41_SLEW {slow} \
+##    CONFIG.PCW_MIO_42_DIRECTION {inout} \
+##    CONFIG.PCW_MIO_42_IOTYPE {LVCMOS 1.8V} \
+##    CONFIG.PCW_MIO_42_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_42_SLEW {slow} \
+##    CONFIG.PCW_MIO_43_DIRECTION {inout} \
+##    CONFIG.PCW_MIO_43_IOTYPE {LVCMOS 1.8V} \
+##    CONFIG.PCW_MIO_43_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_43_SLEW {slow} \
+##    CONFIG.PCW_MIO_44_DIRECTION {inout} \
+##    CONFIG.PCW_MIO_44_IOTYPE {LVCMOS 1.8V} \
+##    CONFIG.PCW_MIO_44_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_44_SLEW {slow} \
+##    CONFIG.PCW_MIO_45_DIRECTION {inout} \
+##    CONFIG.PCW_MIO_45_IOTYPE {LVCMOS 1.8V} \
+##    CONFIG.PCW_MIO_45_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_45_SLEW {slow} \
+##    CONFIG.PCW_MIO_46_DIRECTION {out} \
+##    CONFIG.PCW_MIO_46_IOTYPE {LVCMOS 1.8V} \
+##    CONFIG.PCW_MIO_46_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_46_SLEW {slow} \
+##    CONFIG.PCW_MIO_47_DIRECTION {in} \
+##    CONFIG.PCW_MIO_47_IOTYPE {LVCMOS 1.8V} \
+##    CONFIG.PCW_MIO_47_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_47_SLEW {slow} \
+##    CONFIG.PCW_MIO_48_DIRECTION {out} \
+##    CONFIG.PCW_MIO_48_IOTYPE {LVCMOS 1.8V} \
+##    CONFIG.PCW_MIO_48_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_48_SLEW {slow} \
+##    CONFIG.PCW_MIO_49_DIRECTION {in} \
+##    CONFIG.PCW_MIO_49_IOTYPE {LVCMOS 1.8V} \
+##    CONFIG.PCW_MIO_49_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_49_SLEW {slow} \
+##    CONFIG.PCW_MIO_4_DIRECTION {inout} \
+##    CONFIG.PCW_MIO_4_IOTYPE {LVCMOS 3.3V} \
+##    CONFIG.PCW_MIO_4_PULLUP {disabled} \
+##    CONFIG.PCW_MIO_4_SLEW {slow} \
+##    CONFIG.PCW_MIO_50_DIRECTION {inout} \
+##    CONFIG.PCW_MIO_50_IOTYPE {LVCMOS 1.8V} \
+##    CONFIG.PCW_MIO_50_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_50_SLEW {slow} \
+##    CONFIG.PCW_MIO_51_DIRECTION {inout} \
+##    CONFIG.PCW_MIO_51_IOTYPE {LVCMOS 1.8V} \
+##    CONFIG.PCW_MIO_51_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_51_SLEW {slow} \
+##    CONFIG.PCW_MIO_52_DIRECTION {out} \
+##    CONFIG.PCW_MIO_52_IOTYPE {LVCMOS 1.8V} \
+##    CONFIG.PCW_MIO_52_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_52_SLEW {slow} \
+##    CONFIG.PCW_MIO_53_DIRECTION {inout} \
+##    CONFIG.PCW_MIO_53_IOTYPE {LVCMOS 1.8V} \
+##    CONFIG.PCW_MIO_53_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_53_SLEW {slow} \
+##    CONFIG.PCW_MIO_5_DIRECTION {inout} \
+##    CONFIG.PCW_MIO_5_IOTYPE {LVCMOS 3.3V} \
+##    CONFIG.PCW_MIO_5_PULLUP {disabled} \
+##    CONFIG.PCW_MIO_5_SLEW {slow} \
+##    CONFIG.PCW_MIO_6_DIRECTION {out} \
+##    CONFIG.PCW_MIO_6_IOTYPE {LVCMOS 3.3V} \
+##    CONFIG.PCW_MIO_6_PULLUP {disabled} \
+##    CONFIG.PCW_MIO_6_SLEW {slow} \
+##    CONFIG.PCW_MIO_7_DIRECTION {out} \
+##    CONFIG.PCW_MIO_7_IOTYPE {LVCMOS 3.3V} \
+##    CONFIG.PCW_MIO_7_PULLUP {disabled} \
+##    CONFIG.PCW_MIO_7_SLEW {slow} \
+##    CONFIG.PCW_MIO_8_DIRECTION {out} \
+##    CONFIG.PCW_MIO_8_IOTYPE {LVCMOS 3.3V} \
+##    CONFIG.PCW_MIO_8_PULLUP {disabled} \
+##    CONFIG.PCW_MIO_8_SLEW {slow} \
+##    CONFIG.PCW_MIO_9_DIRECTION {inout} \
+##    CONFIG.PCW_MIO_9_IOTYPE {LVCMOS 3.3V} \
+##    CONFIG.PCW_MIO_9_PULLUP {enabled} \
+##    CONFIG.PCW_MIO_9_SLEW {slow} \
+##    CONFIG.PCW_MIO_TREE_PERIPHERALS {GPIO#Quad SPI Flash#Quad SPI Flash#Quad SPI Flash#Quad SPI Flash#Quad SPI Flash#Quad SPI Flash#GPIO#GPIO#GPIO#GPIO#GPIO#GPIO#GPIO#GPIO#GPIO#Enet 0#Enet 0#Enet 0#Enet 0#Enet 0#Enet 0#Enet 0#Enet 0#Enet 0#Enet 0#Enet 0#Enet 0#USB 0#USB 0#USB 0#USB 0#USB 0#USB 0#USB 0#USB 0#USB 0#USB 0#USB 0#USB 0#SD 0#SD 0#SD 0#SD 0#SD 0#SD 0#USB Reset#SD 0#UART 1#UART 1#GPIO#GPIO#Enet 0#Enet 0} \
+##    CONFIG.PCW_MIO_TREE_SIGNALS {gpio[0]#qspi0_ss_b#qspi0_io[0]#qspi0_io[1]#qspi0_io[2]#qspi0_io[3]/HOLD_B#qspi0_sclk#gpio[7]#gpio[8]#gpio[9]#gpio[10]#gpio[11]#gpio[12]#gpio[13]#gpio[14]#gpio[15]#tx_clk#txd[0]#txd[1]#txd[2]#txd[3]#tx_ctl#rx_clk#rxd[0]#rxd[1]#rxd[2]#rxd[3]#rx_ctl#data[4]#dir#stp#nxt#data[0]#data[1]#data[2]#data[3]#clk#data[5]#data[6]#data[7]#clk#cmd#data[0]#data[1]#data[2]#data[3]#reset#cd#tx#rx#gpio[50]#gpio[51]#mdc#mdio} \
+##    CONFIG.PCW_NAND_GRP_D8_ENABLE {0} \
+##    CONFIG.PCW_NAND_PERIPHERAL_ENABLE {0} \
+##    CONFIG.PCW_NOR_GRP_A25_ENABLE {0} \
+##    CONFIG.PCW_NOR_GRP_CS0_ENABLE {0} \
+##    CONFIG.PCW_NOR_GRP_CS1_ENABLE {0} \
+##    CONFIG.PCW_NOR_GRP_SRAM_CS0_ENABLE {0} \
+##    CONFIG.PCW_NOR_GRP_SRAM_CS1_ENABLE {0} \
+##    CONFIG.PCW_NOR_GRP_SRAM_INT_ENABLE {0} \
+##    CONFIG.PCW_NOR_PERIPHERAL_ENABLE {0} \
+##    CONFIG.PCW_PCAP_PERIPHERAL_DIVISOR0 {5} \
+##    CONFIG.PCW_PRESET_BANK1_VOLTAGE {LVCMOS 1.8V} \
+##    CONFIG.PCW_QSPI_GRP_FBCLK_ENABLE {0} \
+##    CONFIG.PCW_QSPI_GRP_IO1_ENABLE {0} \
+##    CONFIG.PCW_QSPI_GRP_SINGLE_SS_ENABLE {1} \
+##    CONFIG.PCW_QSPI_GRP_SINGLE_SS_IO {MIO 1 .. 6} \
+##    CONFIG.PCW_QSPI_GRP_SS1_ENABLE {0} \
+##    CONFIG.PCW_QSPI_PERIPHERAL_DIVISOR0 {5} \
+##    CONFIG.PCW_QSPI_PERIPHERAL_ENABLE {1} \
+##    CONFIG.PCW_QSPI_PERIPHERAL_FREQMHZ {200} \
+##    CONFIG.PCW_QSPI_QSPI_IO {MIO 1 .. 6} \
+##    CONFIG.PCW_SD0_GRP_CD_ENABLE {1} \
+##    CONFIG.PCW_SD0_GRP_CD_IO {MIO 47} \
+##    CONFIG.PCW_SD0_GRP_POW_ENABLE {0} \
+##    CONFIG.PCW_SD0_GRP_WP_ENABLE {0} \
+##    CONFIG.PCW_SD0_PERIPHERAL_ENABLE {1} \
+##    CONFIG.PCW_SD0_SD0_IO {MIO 40 .. 45} \
+##    CONFIG.PCW_SDIO_PERIPHERAL_DIVISOR0 {10} \
+##    CONFIG.PCW_SDIO_PERIPHERAL_FREQMHZ {100} \
+##    CONFIG.PCW_SDIO_PERIPHERAL_VALID {1} \
+##    CONFIG.PCW_SINGLE_QSPI_DATA_MODE {x4} \
+##    CONFIG.PCW_SMC_PERIPHERAL_DIVISOR0 {1} \
+##    CONFIG.PCW_SPI_PERIPHERAL_DIVISOR0 {1} \
+##    CONFIG.PCW_TPIU_PERIPHERAL_DIVISOR0 {1} \
+##    CONFIG.PCW_UART1_GRP_FULL_ENABLE {0} \
+##    CONFIG.PCW_UART1_PERIPHERAL_ENABLE {1} \
+##    CONFIG.PCW_UART1_UART1_IO {MIO 48 .. 49} \
+##    CONFIG.PCW_UART_PERIPHERAL_DIVISOR0 {10} \
+##    CONFIG.PCW_UART_PERIPHERAL_FREQMHZ {100} \
+##    CONFIG.PCW_UART_PERIPHERAL_VALID {1} \
+##    CONFIG.PCW_UIPARAM_ACT_DDR_FREQ_MHZ {533.333374} \
+##    CONFIG.PCW_UIPARAM_DDR_BANK_ADDR_COUNT {3} \
+##    CONFIG.PCW_UIPARAM_DDR_CL {7} \
+##    CONFIG.PCW_UIPARAM_DDR_COL_ADDR_COUNT {10} \
+##    CONFIG.PCW_UIPARAM_DDR_CWL {6} \
+##    CONFIG.PCW_UIPARAM_DDR_DEVICE_CAPACITY {4096 MBits} \
+##    CONFIG.PCW_UIPARAM_DDR_DRAM_WIDTH {16 Bits} \
+##    CONFIG.PCW_UIPARAM_DDR_PARTNO {MT41J256M16 RE-125} \
+##    CONFIG.PCW_UIPARAM_DDR_ROW_ADDR_COUNT {15} \
+##    CONFIG.PCW_UIPARAM_DDR_SPEED_BIN {DDR3_1066F} \
+##    CONFIG.PCW_UIPARAM_DDR_T_FAW {40.0} \
+##    CONFIG.PCW_UIPARAM_DDR_T_RAS_MIN {35.0} \
+##    CONFIG.PCW_UIPARAM_DDR_T_RC {48.91} \
+##    CONFIG.PCW_UIPARAM_DDR_T_RCD {7} \
+##    CONFIG.PCW_UIPARAM_DDR_T_RP {7} \
+##    CONFIG.PCW_USB0_PERIPHERAL_ENABLE {1} \
+##    CONFIG.PCW_USB0_PERIPHERAL_FREQMHZ {60} \
+##    CONFIG.PCW_USB0_RESET_ENABLE {1} \
+##    CONFIG.PCW_USB0_RESET_IO {MIO 46} \
+##    CONFIG.PCW_USB0_USB0_IO {MIO 28 .. 39} \
+##    CONFIG.PCW_USB1_RESET_ENABLE {0} \
+##    CONFIG.PCW_USB_RESET_ENABLE {1} \
+##    CONFIG.PCW_USB_RESET_SELECT {Share reset pin} \
+##  ] $ps
+##   set_property -dict [list CONFIG.PCW_USE_M_AXI_GP0 {1} \
+##                           CONFIG.PCW_USE_FABRIC_INTERRUPT {1} \
+##                           CONFIG.PCW_IRQ_F2P_INTR {1}] $ps
+## }
+WARNING: [BD 41-176] The physical port 'S_AXI_GP2_rd_socket' specified in the portmap, is not found on the block! 
+WARNING: [BD 41-176] The physical port 'S_AXI_GP2_wr_socket' specified in the portmap, is not found on the block! 
+WARNING: [BD 41-176] The physical port 'S_AXI_GP3_rd_socket' specified in the portmap, is not found on the block! 
+WARNING: [BD 41-176] The physical port 'S_AXI_GP3_wr_socket' specified in the portmap, is not found on the block! 
+WARNING: [BD 41-176] The physical port 'S_AXI_GP2_rd_socket' specified in the portmap, is not found on the block! 
+WARNING: [BD 41-176] The physical port 'S_AXI_GP2_wr_socket' specified in the portmap, is not found on the block! 
+WARNING: [BD 41-176] The physical port 'S_AXI_GP3_rd_socket' specified in the portmap, is not found on the block! 
+WARNING: [BD 41-176] The physical port 'S_AXI_GP3_wr_socket' specified in the portmap, is not found on the block! 
+WARNING: [IP_Flow 19-587] [HDL Parser] HDL port or parameter 'write_control' has a dependency on the module local parameter or undefined parameter 'CTRL'.
+WARNING: [IP_Flow 19-587] [HDL Parser] HDL port or parameter 'write_irq_ack' has a dependency on the module local parameter or undefined parameter 'IRQ_FLAGS'.
+WARNING: [IP_Flow 19-587] [HDL Parser] HDL port or parameter 'write_irq_set' has a dependency on the module local parameter or undefined parameter 'IRQ_FORCE'.
+WARNING: [IP_Flow 19-587] [HDL Parser] HDL port or parameter 'write_irq_mask' has a dependency on the module local parameter or undefined parameter 'IRQ_ENABLE'.
+WARNING: [IP_Flow 19-587] [HDL Parser] HDL port or parameter 'write_bypass' has a dependency on the module local parameter or undefined parameter 'INPUT_BYPASS'.
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axi_aclk' of definition 'xilinx.com:signal:clock:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axi_aclk' of definition 'xilinx.com:signal:clock:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axi_aresetn' of definition 'xilinx.com:signal:reset:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axi_aresetn' of definition 'xilinx.com:signal:reset:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'S_AXI' of definition 'xilinx.com:interface:aximm:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'S_AXI' of definition 'xilinx.com:interface:aximm:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'irq' of definition 'xilinx.com:signal:interrupt:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'irq' of definition 'xilinx.com:signal:interrupt:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-4728] Bus Interface 's_axi_aclk': Added interface parameter 'ASSOCIATED_BUSIF' with value 'S_AXI'.
+INFO: [IP_Flow 19-4728] Bus Interface 's_axi_aclk': Added interface parameter 'ASSOCIATED_RESET' with value 's_axi_aresetn'.
+INFO: [IP_Flow 19-4728] Bus Interface 's_axi_aresetn': Added interface parameter 'POLARITY' with value 'ACTIVE_LOW'.
+INFO: [IP_Flow 19-4728] Bus Interface 'S_AXI': Added interface parameter 'PROTOCOL' with value 'AXI4LITE'.
+INFO: [IP_Flow 19-4728] Bus Interface 'S_AXI': Added interface parameter 'DATA_WIDTH' with value '32'.
+INFO: [IP_Flow 19-4728] Bus Interface 'S_AXI': Added interface parameter 'ADDR_WIDTH' with value '12'.
+INFO: [IP_Flow 19-4728] Bus Interface 'S_AXI': Added interface parameter 'HAS_WSTRB' with value '1'.
+INFO: [IP_Flow 19-4728] Bus Interface 'irq': Added interface parameter 'SENSITIVITY' with value 'LEVEL_HIGH'.
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+Slave segment </pio_axi_0/S_AXI/reg0> is being mapped into address space </ps7/Data> at <0x43C0_0000 [ 4K ]>
+WARNING: [BD 41-176] The physical port 'S_AXI_GP2_rd_socket' specified in the portmap, is not found on the block! 
+WARNING: [BD 41-176] The physical port 'S_AXI_GP2_wr_socket' specified in the portmap, is not found on the block! 
+WARNING: [BD 41-176] The physical port 'S_AXI_GP3_rd_socket' specified in the portmap, is not found on the block! 
+WARNING: [BD 41-176] The physical port 'S_AXI_GP3_wr_socket' specified in the portmap, is not found on the block! 
+WARNING: [BD 41-927] Following properties on pin /pio_axi_0/s_axi_aclk have been updated from connected ip. They may not be synchronized with cell properties. You can set property on pin directly to confirm the value and resolve the warning.
+	FREQ_HZ=50000000 
+Wrote  : <E:\soc_pio-apb_soc_pio\build\pio_zynq\pio_zynq.srcs\sources_1\bd\pio_system\pio_system.bd> 
+INFO: [BD 41-1662] The design 'pio_system.bd' is already validated. Therefore parameter propagation will not be re-run.
+VHDL Output written to : E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/synth/pio_system.v
+VHDL Output written to : E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/sim/pio_system.v
+VHDL Output written to : E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/hdl/pio_system_wrapper.v
+INFO: [BD 41-1662] The design 'pio_system.bd' is already validated. Therefore parameter propagation will not be re-run.
+VHDL Output written to : E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/synth/pio_system.v
+VHDL Output written to : E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/sim/pio_system.v
+VHDL Output written to : E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/hdl/pio_system_wrapper.v
+WARNING: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'M_AXI_GP0'. A default connection has been created.
+INFO: [BD 41-1029] Generation completed for the IP Integrator block ps7 .
+WARNING: [IP_Flow 19-4994] Overwriting existing constraint file 'e:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/ip/pio_system_auto_pc_0/pio_system_auto_pc_0_ooc.xdc'
+INFO: [BD 41-1029] Generation completed for the IP Integrator block pio_axi_bus/s00_couplers/auto_pc .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block pio_reset .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block fclk_locked .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block pio_axi_0 .
+Exporting to file E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/hw_handoff/pio_system.hwh
+Generated Block Design Tcl file E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/hw_handoff/pio_system_bd.tcl
+Generated Hardware Definition File E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/synth/pio_system.hwdef
+generate_target: Time (s): cpu = 00:00:16 ; elapsed = 00:00:18 . Memory (MB): peak = 733.031 ; gain = 24.156
+# validate_bd_design
+INFO: [BD 5-320] Validate design is not run, since the design is already validated.
+# save_bd_design
+# set address_report [open [file join $project_dir address_map.rpt] w]
+# foreach seg [get_bd_addr_segs -of_objects [get_bd_addr_spaces ps7/Data]] {
+#     puts $address_report "$seg [get_property OFFSET $seg] [get_property RANGE $seg]"
+# }
+# close $address_report
+# if {[lsearch -exact $argv build] >= 0} {
+#     if {[get_property PROGRESS [get_runs impl_1]] != "100%" ||
+#         [get_property NEEDS_REFRESH [get_runs impl_1]]} {
+#         launch_runs impl_1 -to_step write_bitstream -jobs 2
+#         wait_on_run impl_1
+#     }
+#     if {[get_property PROGRESS [get_runs impl_1]] != "100%" ||
+#         ![file exists [file join [get_property DIRECTORY [get_runs impl_1]] $top.bit]]} {
+#         error "Bitstream generation failed. Check the synthesis and implementation run logs."
+#     }
+#     open_run impl_1
+#     report_timing_summary -file [file join $project_dir timing_summary.rpt]
+#     report_drc -file [file join $project_dir drc.rpt]
+#     report_io -file [file join $project_dir io.rpt]
+#     report_utilization -file [file join $project_dir utilization.rpt]
+#     foreach check {-setup -hold} {
+#         set worst [get_timing_paths $check -max_paths 1]
+#         if {[llength $worst] == 0 || [get_property SLACK $worst] < 0} {
+#             error "Timing check $check failed. See timing_summary.rpt."
+#         }
+#     }
+#     write_hw_platform -fixed -include_bit -force -file [file join $project_dir pio_zynq.xsa]
+# }
+INFO: [Common 17-206] Exiting Vivado at Mon Dec  7 12:24:11 2026...

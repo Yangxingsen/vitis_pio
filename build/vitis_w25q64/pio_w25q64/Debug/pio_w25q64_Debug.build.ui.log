@@ -1,0 +1,10 @@
+2026-12-08T15:36:43.476818500255-15:36:43 **** Incremental Build of configuration Debug for project pio_w25q64 ****
+000-make all 
+000-make --no-print-directory pre-build
+000-a9-linaro-pre-build-step
+000-' '
+000-make --no-print-directory main-build
+000-make[1]: Nothing to be done for 'main-build'.
+00255-
+15:36:44 Build Finished (took 655ms)
+

@@ -1,0 +1,225 @@
+#-----------------------------------------------------------
+# Vivado v2019.2 (64-bit)
+# SW Build 2708876 on Wed Nov  6 21:40:23 MST 2019
+# IP Build 2700528 on Thu Nov  7 00:09:20 MST 2019
+# Start of session at: Mon Dec  7 13:03:10 2026
+# Process ID: 30304
+# Current directory: E:/soc_pio-apb_soc_pio/build
+# Command line: vivado.exe -mode batch -source E:\soc_pio-apb_soc_pio\vivado\create_project.tcl -nojournal -log build_pio_final.log -tclargs build
+# Log file: E:/soc_pio-apb_soc_pio/build/build_pio_final.log
+# Journal file: 
+#-----------------------------------------------------------
+source {E:\soc_pio-apb_soc_pio\vivado\create_project.tcl}
+# set root [file normalize [file join [file dirname [info script]] ..]]
+# set project_dir [file join $root build pio_zynq]
+# set project_file [file join $project_dir pio_zynq.xpr]
+# set platform_file [file join $project_dir pio_zynq.xsa]
+# set bd_name pio_system
+# set top pio_system_wrapper
+# set generate_outputs 0
+# if {[file exists $project_file]} {
+#     open_project $project_file
+# } else {
+#     create_project pio_zynq $project_dir -part xc7z020clg400-2
+#     set_property target_language Verilog [current_project]
+# }
+Scanning sources...
+Finished scanning sources
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'D:/Xilinx/Vivado/2019.2/data/ip'.
+# set manifest [open [file join $root rtl pio_core.f] r]
+# set core_sources [split [string trim [read $manifest]] "\n"]
+# close $manifest
+# foreach source [concat $core_sources rtl/pio_axi_lite.v] {
+#     set path [file join $root [string trim $source]]
+#     if {[llength [get_files -quiet $path]] == 0} {
+#         add_files -norecurse $path
+#     }
+# }
+# set xdc [file join $root constraints ax7020_pio.xdc]
+# if {[llength [get_files -quiet $xdc]] == 0} {
+#     add_files -fileset constrs_1 -norecurse $xdc
+# }
+# if {[llength [get_files -quiet $bd_name.bd]] > 0} {
+#     open_bd_design [get_files $bd_name.bd]
+# } else {
+#     create_bd_design $bd_name
+# }
+Adding component instance block -- xilinx.com:ip:processing_system7:5.5 - ps7
+WARNING: [BD 41-176] The physical port 'S_AXI_GP2_rd_socket' specified in the portmap, is not found on the block! 
+WARNING: [BD 41-176] The physical port 'S_AXI_GP2_wr_socket' specified in the portmap, is not found on the block! 
+WARNING: [BD 41-176] The physical port 'S_AXI_GP3_rd_socket' specified in the portmap, is not found on the block! 
+WARNING: [BD 41-176] The physical port 'S_AXI_GP3_wr_socket' specified in the portmap, is not found on the block! 
+Adding component instance block -- xilinx.com:ip:axi_interconnect:2.1 - pio_axi_bus
+Adding component instance block -- xilinx.com:ip:axi_protocol_converter:2.1 - auto_pc
+Adding component instance block -- xilinx.com:ip:proc_sys_reset:5.0 - pio_reset
+Adding component instance block -- xilinx.com:ip:xlconstant:1.1 - fclk_locked
+Adding component instance block -- xilinx.com:module_ref:pio_axi_lite:1.0 - pio_axi_0
+Successfully read diagram <pio_system> from BD file <E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/pio_system.bd>
+# if {[llength [get_bd_cells -quiet pio_axi_0]] == 0} {
+#     set_property top pio_axi_lite [get_filesets sources_1]
+#     update_compile_order -fileset sources_1
+#     set ps [create_bd_cell -type ip -vlnv xilinx.com:ip:processing_system7:5.5 ps7]
+#     source [file join $root vivado ax7020_ps.tcl]
+#     configure_ax7020_ps $ps
+# 
+#     set axi [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_interconnect:2.1 pio_axi_bus]
+#     set_property -dict [list CONFIG.NUM_SI {1} CONFIG.NUM_MI {1}] $axi
+#     create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:5.0 pio_reset
+#     set lock [create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 fclk_locked]
+#     set_property CONFIG.CONST_VAL {1} $lock
+#     create_bd_cell -type module -reference pio_axi_lite pio_axi_0
+# 
+#     create_bd_intf_port -mode Master -vlnv xilinx.com:interface:ddrx_rtl:1.0 DDR
+#     create_bd_intf_port -mode Master -vlnv xilinx.com:display_processing_system7:fixedio_rtl:1.0 FIXED_IO
+#     connect_bd_intf_net [get_bd_intf_ports DDR] [get_bd_intf_pins ps7/DDR]
+#     connect_bd_intf_net [get_bd_intf_ports FIXED_IO] [get_bd_intf_pins ps7/FIXED_IO]
+#     connect_bd_intf_net [get_bd_intf_pins ps7/M_AXI_GP0] [get_bd_intf_pins pio_axi_bus/S00_AXI]
+#     connect_bd_intf_net [get_bd_intf_pins pio_axi_bus/M00_AXI] [get_bd_intf_pins pio_axi_0/S_AXI]
+# 
+#     connect_bd_net [get_bd_pins ps7/FCLK_CLK0] [get_bd_pins ps7/M_AXI_GP0_ACLK] \
+#         [get_bd_pins pio_axi_bus/ACLK] [get_bd_pins pio_axi_bus/S00_ACLK] \
+#         [get_bd_pins pio_axi_bus/M00_ACLK] [get_bd_pins pio_axi_0/s_axi_aclk] \
+#         [get_bd_pins pio_reset/slowest_sync_clk]
+#     connect_bd_net [get_bd_pins ps7/FCLK_RESET0_N] [get_bd_pins pio_reset/ext_reset_in]
+#     connect_bd_net [get_bd_pins fclk_locked/dout] [get_bd_pins pio_reset/dcm_locked]
+#     connect_bd_net [get_bd_pins pio_reset/interconnect_aresetn] [get_bd_pins pio_axi_bus/ARESETN]
+#     connect_bd_net [get_bd_pins pio_reset/peripheral_aresetn] \
+#         [get_bd_pins pio_axi_bus/S00_ARESETN] [get_bd_pins pio_axi_bus/M00_ARESETN] \
+#         [get_bd_pins pio_axi_0/s_axi_aresetn]
+# 
+#     create_bd_port -dir IO -from 3 -to 0 pio_gpio
+#     connect_bd_net [get_bd_ports pio_gpio] [get_bd_pins pio_axi_0/pio_gpio]
+#     connect_bd_net [get_bd_pins pio_axi_0/irq] [get_bd_pins ps7/IRQ_F2P]
+# 
+#     set pio_segment [get_bd_addr_segs -quiet pio_axi_0/S_AXI/*]
+#     if {[llength $pio_segment] != 1} {
+#         error "Expected one address segment for pio_axi_0/S_AXI, got '$pio_segment'"
+#     }
+#     assign_bd_address -offset 0x43C00000 -range 0x00001000 \
+#         -target_address_space [get_bd_addr_spaces ps7/Data] $pio_segment -force
+# 
+#     validate_bd_design
+#     save_bd_design
+#     set wrapper [make_wrapper -files [get_files $bd_name.bd] -top]
+#     add_files -norecurse $wrapper
+#     set_property top $top [get_filesets sources_1]
+#     set generate_outputs 1
+# }
+# set bd_file [get_files $bd_name.bd]
+# if {![string equal -nocase [get_property SYNTH_CHECKPOINT_MODE $bd_file] None]} {
+#     set_property SYNTH_CHECKPOINT_MODE None $bd_file
+#     set generate_outputs 1
+# }
+# if {[lsearch -exact $argv build] >= 0 && ![file exists $platform_file]} {
+#     set generate_outputs 1
+# }
+# if {$generate_outputs || [get_property NEEDS_REFRESH [get_runs synth_1]]} {
+#     update_compile_order -fileset sources_1
+#     update_module_reference [get_ips ${bd_name}_pio_axi_0_0]
+#     set generate_outputs 1
+# }
+WARNING: [IP_Flow 19-587] [HDL Parser] HDL port or parameter 'write_control' has a dependency on the module local parameter or undefined parameter 'CTRL'.
+WARNING: [IP_Flow 19-587] [HDL Parser] HDL port or parameter 'write_irq_ack' has a dependency on the module local parameter or undefined parameter 'IRQ_FLAGS'.
+WARNING: [IP_Flow 19-587] [HDL Parser] HDL port or parameter 'write_irq_set' has a dependency on the module local parameter or undefined parameter 'IRQ_FORCE'.
+WARNING: [IP_Flow 19-587] [HDL Parser] HDL port or parameter 'write_irq_mask' has a dependency on the module local parameter or undefined parameter 'IRQ_ENABLE'.
+WARNING: [IP_Flow 19-587] [HDL Parser] HDL port or parameter 'write_bypass' has a dependency on the module local parameter or undefined parameter 'INPUT_BYPASS'.
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axi_aclk' of definition 'xilinx.com:signal:clock:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axi_aclk' of definition 'xilinx.com:signal:clock:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axi_aresetn' of definition 'xilinx.com:signal:reset:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axi_aresetn' of definition 'xilinx.com:signal:reset:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'S_AXI' of definition 'xilinx.com:interface:aximm:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'S_AXI' of definition 'xilinx.com:interface:aximm:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'irq' of definition 'xilinx.com:signal:interrupt:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'irq' of definition 'xilinx.com:signal:interrupt:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-4728] Bus Interface 's_axi_aclk': Added interface parameter 'ASSOCIATED_BUSIF' with value 'S_AXI'.
+INFO: [IP_Flow 19-4728] Bus Interface 's_axi_aclk': Added interface parameter 'ASSOCIATED_RESET' with value 's_axi_aresetn'.
+INFO: [IP_Flow 19-4728] Bus Interface 's_axi_aresetn': Added interface parameter 'POLARITY' with value 'ACTIVE_LOW'.
+INFO: [IP_Flow 19-4728] Bus Interface 'S_AXI': Added interface parameter 'PROTOCOL' with value 'AXI4LITE'.
+INFO: [IP_Flow 19-4728] Bus Interface 'S_AXI': Added interface parameter 'DATA_WIDTH' with value '32'.
+INFO: [IP_Flow 19-4728] Bus Interface 'S_AXI': Added interface parameter 'ADDR_WIDTH' with value '12'.
+INFO: [IP_Flow 19-4728] Bus Interface 'S_AXI': Added interface parameter 'HAS_WSTRB' with value '1'.
+INFO: [IP_Flow 19-4728] Bus Interface 'irq': Added interface parameter 'SENSITIVITY' with value 'LEVEL_HIGH'.
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+Upgrading 'E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/pio_system.bd'
+INFO: [IP_Flow 19-1972] Upgraded pio_system_pio_axi_0_0 from pio_axi_lite_v1_0 1.0 to pio_axi_lite_v1_0 1.0
+Wrote  : <E:\soc_pio-apb_soc_pio\build\pio_zynq\pio_zynq.srcs\sources_1\bd\pio_system\pio_system.bd> 
+# validate_bd_design
+WARNING: [BD 41-927] Following properties on pin /pio_axi_0/s_axi_aclk have been updated from connected ip. They may not be synchronized with cell properties. You can set property on pin directly to confirm the value and resolve the warning.
+	FREQ_HZ=50000000 
+# save_bd_design
+Wrote  : <E:\soc_pio-apb_soc_pio\build\pio_zynq\pio_zynq.srcs\sources_1\bd\pio_system\pio_system.bd> 
+# if {$generate_outputs} {
+#     generate_target all $bd_file
+#     update_compile_order -fileset sources_1
+# }
+INFO: [BD 41-1662] The design 'pio_system.bd' is already validated. Therefore parameter propagation will not be re-run.
+VHDL Output written to : E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/synth/pio_system.v
+VHDL Output written to : E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/sim/pio_system.v
+VHDL Output written to : E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/hdl/pio_system_wrapper.v
+WARNING: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'M_AXI_GP0'. A default connection has been created.
+INFO: [BD 41-1029] Generation completed for the IP Integrator block ps7 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block pio_reset .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block fclk_locked .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block pio_axi_0 .
+WARNING: [IP_Flow 19-4994] Overwriting existing constraint file 'e:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/ip/pio_system_auto_pc_0/pio_system_auto_pc_0_ooc.xdc'
+INFO: [BD 41-1029] Generation completed for the IP Integrator block pio_axi_bus/s00_couplers/auto_pc .
+Exporting to file E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/hw_handoff/pio_system.hwh
+Generated Block Design Tcl file E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/hw_handoff/pio_system_bd.tcl
+Generated Hardware Definition File E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/synth/pio_system.hwdef
+generate_target: Time (s): cpu = 00:00:16 ; elapsed = 00:00:18 . Memory (MB): peak = 712.938 ; gain = 197.777
+# set address_report [open [file join $project_dir address_map.rpt] w]
+# foreach seg [get_bd_addr_segs -of_objects [get_bd_addr_spaces ps7/Data]] {
+#     puts $address_report "$seg [get_property OFFSET $seg] [get_property RANGE $seg]"
+# }
+# close $address_report
+# if {[lsearch -exact $argv build] >= 0} {
+#     if {$generate_outputs || [get_property NEEDS_REFRESH [get_runs synth_1]]} {
+#         reset_run synth_1
+#     }
+#     if {[get_property PROGRESS [get_runs impl_1]] != "100%" ||
+#         [get_property NEEDS_REFRESH [get_runs impl_1]]} {
+#         launch_runs impl_1 -to_step write_bitstream -jobs 2
+#         wait_on_run impl_1
+#     }
+#     if {[get_property PROGRESS [get_runs impl_1]] != "100%" ||
+#         ![file exists [file join [get_property DIRECTORY [get_runs impl_1]] $top.bit]]} {
+#         error "Bitstream generation failed. Check the synthesis and implementation run logs."
+#     }
+#     open_run impl_1
+#     report_timing_summary -file [file join $project_dir timing_summary.rpt]
+#     report_drc -file [file join $project_dir drc.rpt]
+#     report_io -file [file join $project_dir io.rpt]
+#     report_utilization -file [file join $project_dir utilization.rpt]
+#     foreach check {-setup -hold} {
+#         set worst [get_timing_paths $check -max_paths 1]
+#         if {[llength $worst] == 0 || [get_property SLACK $worst] < 0} {
+#             error "Timing check $check failed. See timing_summary.rpt."
+#         }
+#     }
+#     write_hw_platform -fixed -include_bit -force -file $platform_file
+# }
+[Mon Dec  7 13:03:46 2026] Launched synth_1...
+Run output will be captured here: E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.runs/synth_1/runme.log
+[Mon Dec  7 13:03:46 2026] Launched impl_1...
+Run output will be captured here: E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.runs/impl_1/runme.log
+[Mon Dec  7 13:03:46 2026] Waiting for impl_1 to finish...
+[Mon Dec  7 13:07:27 2026] impl_1 finished
+WARNING: [Vivado 12-8222] Failed run(s) : 'synth_1'
+wait_on_run: Time (s): cpu = 00:00:00 ; elapsed = 00:03:41 . Memory (MB): peak = 713.055 ; gain = 0.000
+Bitstream generation failed. Check the synthesis and implementation run logs.
+    while executing
+"error "Bitstream generation failed. Check the synthesis and implementation run logs.""
+    invoked from within
+"if {[get_property PROGRESS [get_runs impl_1]] != "100%" ||
+        ![file exists [file join [get_property DIRECTORY [get_runs impl_1]] $top.bit]]} {
+ ..."
+    invoked from within
+"if {[lsearch -exact $argv build] >= 0} {
+    if {$generate_outputs || [get_property NEEDS_REFRESH [get_runs synth_1]]} {
+        reset_run synth_1
+   ..."
+    (file "E:\soc_pio-apb_soc_pio\vivado\create_project.tcl" line 114)
+INFO: [Common 17-206] Exiting Vivado at Mon Dec  7 13:07:27 2026...

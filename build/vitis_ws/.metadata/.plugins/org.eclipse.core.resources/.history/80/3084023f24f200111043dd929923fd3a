@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="ASCII"?>
+<sdkproject:SdkProject xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:sdkproject="http://www.xilinx.com/sdkproject" name="pio_spi" location="E:/soc_pio-apb_soc_pio/build/vitis_ws/pio_spi" platform="E:/soc_pio-apb_soc_pio/build/vitis_ws/ax7020_pio/export/ax7020_pio/ax7020_pio.xpfm" platformUID="xilinx:::0.0(custom)" systemProject="pio_spi_system" sysConfig="ax7020_pio" runtime="C/C++" cpu="standalone_a9" cpuInstance="ps7_cortexa9_0" os="standalone" mssSignature="7d6fd73ef8dea8626f3fee96934d995a">
+  <configuration name="Debug" id="xilinx.gnu.armv7.exe.debug.342545362">
+    <configBuildOptions xsi:type="sdkproject:SdkOptions"/>
+  </configuration>
+  <configuration name="Release" id="xilinx.gnu.armv7.exe.release.127406399">
+    <configBuildOptions xsi:type="sdkproject:SdkOptions"/>
+  </configuration>
+  <template appTemplateName="empty_application"/>
+</sdkproject:SdkProject>

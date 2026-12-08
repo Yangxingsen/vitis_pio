@@ -1,0 +1,846 @@
+#-----------------------------------------------------------
+# Vivado v2019.2 (64-bit)
+# SW Build 2708876 on Wed Nov  6 21:40:23 MST 2019
+# IP Build 2700528 on Thu Nov  7 00:09:20 MST 2019
+# Start of session at: Mon Dec  7 13:07:28 2026
+# Process ID: 16452
+# Current directory: E:/soc_pio-apb_soc_pio/build
+# Command line: vivado.exe -mode batch -source E:\soc_pio-apb_soc_pio\vivado\create_project.tcl -nojournal -log build_pio_implementation.log -tclargs build
+# Log file: E:/soc_pio-apb_soc_pio/build/build_pio_implementation.log
+# Journal file: 
+#-----------------------------------------------------------
+source {E:\soc_pio-apb_soc_pio\vivado\create_project.tcl}
+# set root [file normalize [file join [file dirname [info script]] ..]]
+# set project_dir [file join $root build pio_zynq]
+# set project_file [file join $project_dir pio_zynq.xpr]
+# set platform_file [file join $project_dir pio_zynq.xsa]
+# set bd_name pio_system
+# set top pio_system_wrapper
+# set generate_outputs 0
+# if {[file exists $project_file]} {
+#     open_project $project_file
+# } else {
+#     create_project pio_zynq $project_dir -part xc7z020clg400-2
+#     set_property target_language Verilog [current_project]
+# }
+Scanning sources...
+Finished scanning sources
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'D:/Xilinx/Vivado/2019.2/data/ip'.
+# set manifest [open [file join $root rtl pio_core.f] r]
+# set core_sources [split [string trim [read $manifest]] "\n"]
+# close $manifest
+# foreach source [concat $core_sources rtl/pio_axi_lite.v] {
+#     set path [file join $root [string trim $source]]
+#     if {[llength [get_files -quiet $path]] == 0} {
+#         add_files -norecurse $path
+#     }
+# }
+# set xdc [file join $root constraints ax7020_pio.xdc]
+# if {[llength [get_files -quiet $xdc]] == 0} {
+#     add_files -fileset constrs_1 -norecurse $xdc
+# }
+# if {[llength [get_files -quiet $bd_name.bd]] > 0} {
+#     open_bd_design [get_files $bd_name.bd]
+# } else {
+#     create_bd_design $bd_name
+# }
+Adding component instance block -- xilinx.com:ip:processing_system7:5.5 - ps7
+WARNING: [BD 41-176] The physical port 'S_AXI_GP2_rd_socket' specified in the portmap, is not found on the block! 
+WARNING: [BD 41-176] The physical port 'S_AXI_GP2_wr_socket' specified in the portmap, is not found on the block! 
+WARNING: [BD 41-176] The physical port 'S_AXI_GP3_rd_socket' specified in the portmap, is not found on the block! 
+WARNING: [BD 41-176] The physical port 'S_AXI_GP3_wr_socket' specified in the portmap, is not found on the block! 
+Adding component instance block -- xilinx.com:ip:axi_interconnect:2.1 - pio_axi_bus
+Adding component instance block -- xilinx.com:ip:axi_protocol_converter:2.1 - auto_pc
+Adding component instance block -- xilinx.com:ip:proc_sys_reset:5.0 - pio_reset
+Adding component instance block -- xilinx.com:ip:xlconstant:1.1 - fclk_locked
+Adding component instance block -- xilinx.com:module_ref:pio_axi_lite:1.0 - pio_axi_0
+Successfully read diagram <pio_system> from BD file <E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/pio_system.bd>
+# if {[llength [get_bd_cells -quiet pio_axi_0]] == 0} {
+#     set_property top pio_axi_lite [get_filesets sources_1]
+#     update_compile_order -fileset sources_1
+#     set ps [create_bd_cell -type ip -vlnv xilinx.com:ip:processing_system7:5.5 ps7]
+#     source [file join $root vivado ax7020_ps.tcl]
+#     configure_ax7020_ps $ps
+# 
+#     set axi [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_interconnect:2.1 pio_axi_bus]
+#     set_property -dict [list CONFIG.NUM_SI {1} CONFIG.NUM_MI {1}] $axi
+#     create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:5.0 pio_reset
+#     set lock [create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 fclk_locked]
+#     set_property CONFIG.CONST_VAL {1} $lock
+#     create_bd_cell -type module -reference pio_axi_lite pio_axi_0
+# 
+#     create_bd_intf_port -mode Master -vlnv xilinx.com:interface:ddrx_rtl:1.0 DDR
+#     create_bd_intf_port -mode Master -vlnv xilinx.com:display_processing_system7:fixedio_rtl:1.0 FIXED_IO
+#     connect_bd_intf_net [get_bd_intf_ports DDR] [get_bd_intf_pins ps7/DDR]
+#     connect_bd_intf_net [get_bd_intf_ports FIXED_IO] [get_bd_intf_pins ps7/FIXED_IO]
+#     connect_bd_intf_net [get_bd_intf_pins ps7/M_AXI_GP0] [get_bd_intf_pins pio_axi_bus/S00_AXI]
+#     connect_bd_intf_net [get_bd_intf_pins pio_axi_bus/M00_AXI] [get_bd_intf_pins pio_axi_0/S_AXI]
+# 
+#     connect_bd_net [get_bd_pins ps7/FCLK_CLK0] [get_bd_pins ps7/M_AXI_GP0_ACLK] \
+#         [get_bd_pins pio_axi_bus/ACLK] [get_bd_pins pio_axi_bus/S00_ACLK] \
+#         [get_bd_pins pio_axi_bus/M00_ACLK] [get_bd_pins pio_axi_0/s_axi_aclk] \
+#         [get_bd_pins pio_reset/slowest_sync_clk]
+#     connect_bd_net [get_bd_pins ps7/FCLK_RESET0_N] [get_bd_pins pio_reset/ext_reset_in]
+#     connect_bd_net [get_bd_pins fclk_locked/dout] [get_bd_pins pio_reset/dcm_locked]
+#     connect_bd_net [get_bd_pins pio_reset/interconnect_aresetn] [get_bd_pins pio_axi_bus/ARESETN]
+#     connect_bd_net [get_bd_pins pio_reset/peripheral_aresetn] \
+#         [get_bd_pins pio_axi_bus/S00_ARESETN] [get_bd_pins pio_axi_bus/M00_ARESETN] \
+#         [get_bd_pins pio_axi_0/s_axi_aresetn]
+# 
+#     create_bd_port -dir IO -from 3 -to 0 pio_gpio
+#     connect_bd_net [get_bd_ports pio_gpio] [get_bd_pins pio_axi_0/pio_gpio]
+#     connect_bd_net [get_bd_pins pio_axi_0/irq] [get_bd_pins ps7/IRQ_F2P]
+# 
+#     set pio_segment [get_bd_addr_segs -quiet pio_axi_0/S_AXI/*]
+#     if {[llength $pio_segment] != 1} {
+#         error "Expected one address segment for pio_axi_0/S_AXI, got '$pio_segment'"
+#     }
+#     assign_bd_address -offset 0x43C00000 -range 0x00001000 \
+#         -target_address_space [get_bd_addr_spaces ps7/Data] $pio_segment -force
+# 
+#     validate_bd_design
+#     save_bd_design
+#     set wrapper [make_wrapper -files [get_files $bd_name.bd] -top]
+#     add_files -norecurse $wrapper
+#     set_property top $top [get_filesets sources_1]
+#     set generate_outputs 1
+# }
+# set bd_file [get_files $bd_name.bd]
+# if {![string equal -nocase [get_property SYNTH_CHECKPOINT_MODE $bd_file] None]} {
+#     set_property SYNTH_CHECKPOINT_MODE None $bd_file
+#     set generate_outputs 1
+# }
+# if {[lsearch -exact $argv build] >= 0 && ![file exists $platform_file]} {
+#     set generate_outputs 1
+# }
+# if {$generate_outputs || [get_property NEEDS_REFRESH [get_runs synth_1]]} {
+#     update_compile_order -fileset sources_1
+#     update_module_reference [get_ips ${bd_name}_pio_axi_0_0]
+#     set generate_outputs 1
+# }
+WARNING: [IP_Flow 19-587] [HDL Parser] HDL port or parameter 'write_control' has a dependency on the module local parameter or undefined parameter 'CTRL'.
+WARNING: [IP_Flow 19-587] [HDL Parser] HDL port or parameter 'write_irq_ack' has a dependency on the module local parameter or undefined parameter 'IRQ_FLAGS'.
+WARNING: [IP_Flow 19-587] [HDL Parser] HDL port or parameter 'write_irq_set' has a dependency on the module local parameter or undefined parameter 'IRQ_FORCE'.
+WARNING: [IP_Flow 19-587] [HDL Parser] HDL port or parameter 'write_irq_mask' has a dependency on the module local parameter or undefined parameter 'IRQ_ENABLE'.
+WARNING: [IP_Flow 19-587] [HDL Parser] HDL port or parameter 'write_bypass' has a dependency on the module local parameter or undefined parameter 'INPUT_BYPASS'.
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axi_aclk' of definition 'xilinx.com:signal:clock:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axi_aclk' of definition 'xilinx.com:signal:clock:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axi_aresetn' of definition 'xilinx.com:signal:reset:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axi_aresetn' of definition 'xilinx.com:signal:reset:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'S_AXI' of definition 'xilinx.com:interface:aximm:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'S_AXI' of definition 'xilinx.com:interface:aximm:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'irq' of definition 'xilinx.com:signal:interrupt:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'irq' of definition 'xilinx.com:signal:interrupt:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-4728] Bus Interface 's_axi_aclk': Added interface parameter 'ASSOCIATED_BUSIF' with value 'S_AXI'.
+INFO: [IP_Flow 19-4728] Bus Interface 's_axi_aclk': Added interface parameter 'ASSOCIATED_RESET' with value 's_axi_aresetn'.
+INFO: [IP_Flow 19-4728] Bus Interface 's_axi_aresetn': Added interface parameter 'POLARITY' with value 'ACTIVE_LOW'.
+INFO: [IP_Flow 19-4728] Bus Interface 'S_AXI': Added interface parameter 'PROTOCOL' with value 'AXI4LITE'.
+INFO: [IP_Flow 19-4728] Bus Interface 'S_AXI': Added interface parameter 'DATA_WIDTH' with value '32'.
+INFO: [IP_Flow 19-4728] Bus Interface 'S_AXI': Added interface parameter 'ADDR_WIDTH' with value '12'.
+INFO: [IP_Flow 19-4728] Bus Interface 'S_AXI': Added interface parameter 'HAS_WSTRB' with value '1'.
+INFO: [IP_Flow 19-4728] Bus Interface 'irq': Added interface parameter 'SENSITIVITY' with value 'LEVEL_HIGH'.
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+Upgrading 'E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/pio_system.bd'
+INFO: [IP_Flow 19-1972] Upgraded pio_system_pio_axi_0_0 from pio_axi_lite_v1_0 1.0 to pio_axi_lite_v1_0 1.0
+Wrote  : <E:\soc_pio-apb_soc_pio\build\pio_zynq\pio_zynq.srcs\sources_1\bd\pio_system\pio_system.bd> 
+# validate_bd_design
+WARNING: [BD 41-927] Following properties on pin /pio_axi_0/s_axi_aclk have been updated from connected ip. They may not be synchronized with cell properties. You can set property on pin directly to confirm the value and resolve the warning.
+	FREQ_HZ=50000000 
+# save_bd_design
+Wrote  : <E:\soc_pio-apb_soc_pio\build\pio_zynq\pio_zynq.srcs\sources_1\bd\pio_system\pio_system.bd> 
+# if {$generate_outputs} {
+#     generate_target all $bd_file
+#     update_compile_order -fileset sources_1
+# }
+INFO: [BD 41-1662] The design 'pio_system.bd' is already validated. Therefore parameter propagation will not be re-run.
+VHDL Output written to : E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/synth/pio_system.v
+VHDL Output written to : E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/sim/pio_system.v
+VHDL Output written to : E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/hdl/pio_system_wrapper.v
+INFO: [BD 41-1029] Generation completed for the IP Integrator block ps7 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block pio_reset .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block fclk_locked .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block pio_axi_0 .
+WARNING: [IP_Flow 19-4994] Overwriting existing constraint file 'e:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/ip/pio_system_auto_pc_0/pio_system_auto_pc_0_ooc.xdc'
+INFO: [BD 41-1029] Generation completed for the IP Integrator block pio_axi_bus/s00_couplers/auto_pc .
+Exporting to file E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/hw_handoff/pio_system.hwh
+Generated Block Design Tcl file E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/hw_handoff/pio_system_bd.tcl
+Generated Hardware Definition File E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/synth/pio_system.hwdef
+# set address_report [open [file join $project_dir address_map.rpt] w]
+# foreach seg [get_bd_addr_segs -of_objects [get_bd_addr_spaces ps7/Data]] {
+#     puts $address_report "$seg [get_property OFFSET $seg] [get_property RANGE $seg]"
+# }
+# close $address_report
+# if {[lsearch -exact $argv build] >= 0} {
+#     if {$generate_outputs || [get_property NEEDS_REFRESH [get_runs synth_1]]} {
+#         reset_run synth_1
+#     }
+#     set_property STEPS.SYNTH_DESIGN.ARGS.DIRECTIVE RuntimeOptimized [get_runs synth_1]
+#     if {[get_property PROGRESS [get_runs impl_1]] != "100%" ||
+#         [get_property NEEDS_REFRESH [get_runs impl_1]]} {
+#         launch_runs impl_1 -to_step write_bitstream -jobs 2
+#         wait_on_run impl_1
+#     }
+#     if {[get_property PROGRESS [get_runs impl_1]] != "100%" ||
+#         ![file exists [file join [get_property DIRECTORY [get_runs impl_1]] $top.bit]]} {
+#         error "Bitstream generation failed. Check the synthesis and implementation run logs."
+#     }
+#     open_run impl_1
+#     report_timing_summary -file [file join $project_dir timing_summary.rpt]
+#     report_drc -file [file join $project_dir drc.rpt]
+#     report_io -file [file join $project_dir io.rpt]
+#     report_utilization -file [file join $project_dir utilization.rpt]
+#     foreach check {-setup -hold} {
+#         set worst [get_timing_paths $check -max_paths 1]
+#         if {[llength $worst] == 0 || [get_property SLACK $worst] < 0} {
+#             error "Timing check $check failed. See timing_summary.rpt."
+#         }
+#     }
+#     write_hw_platform -fixed -include_bit -force -file $platform_file
+# }
+[Mon Dec  7 13:07:48 2026] Launched synth_1...
+Run output will be captured here: E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.runs/synth_1/runme.log
+[Mon Dec  7 13:07:48 2026] Launched impl_1...
+Run output will be captured here: E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.runs/impl_1/runme.log
+[Mon Dec  7 13:07:48 2026] Waiting for impl_1 to finish...
+
+*** Running vivado
+    with args -log pio_system_wrapper.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source pio_system_wrapper.tcl -notrace
+
+
+****** Vivado v2019.2 (64-bit)
+  **** SW Build 2708876 on Wed Nov  6 21:40:23 MST 2019
+  **** IP Build 2700528 on Thu Nov  7 00:09:20 MST 2019
+    ** Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.
+
+source pio_system_wrapper.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'D:/Xilinx/Vivado/2019.2/data/ip'.
+Command: link_design -top pio_system_wrapper -part xc7z020clg400-2
+Design is defaulting to srcset: sources_1
+Design is defaulting to constrset: constrs_1
+INFO: [Device 21-403] Loading part xc7z020clg400-2
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.105 . Memory (MB): peak = 796.691 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 349 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2019.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [e:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/ip/pio_system_ps7_0/pio_system_ps7_0.xdc] for cell 'pio_system_i/ps7/inst'
+Finished Parsing XDC File [e:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/ip/pio_system_ps7_0/pio_system_ps7_0.xdc] for cell 'pio_system_i/ps7/inst'
+Parsing XDC File [e:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/ip/pio_system_pio_reset_0/pio_system_pio_reset_0_board.xdc] for cell 'pio_system_i/pio_reset/U0'
+Finished Parsing XDC File [e:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/ip/pio_system_pio_reset_0/pio_system_pio_reset_0_board.xdc] for cell 'pio_system_i/pio_reset/U0'
+Parsing XDC File [e:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/ip/pio_system_pio_reset_0/pio_system_pio_reset_0.xdc] for cell 'pio_system_i/pio_reset/U0'
+Finished Parsing XDC File [e:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.srcs/sources_1/bd/pio_system/ip/pio_system_pio_reset_0/pio_system_pio_reset_0.xdc] for cell 'pio_system_i/pio_reset/U0'
+Parsing XDC File [E:/soc_pio-apb_soc_pio/constraints/ax7020_pio.xdc]
+Finished Parsing XDC File [E:/soc_pio-apb_soc_pio/constraints/ax7020_pio.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 950.383 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 16 instances were transformed.
+  IOBUF => IOBUF (IBUF, OBUFT): 4 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 12 instances
+
+10 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+link_design completed successfully
+link_design: Time (s): cpu = 00:00:07 ; elapsed = 00:00:13 . Memory (MB): peak = 950.383 ; gain = 469.473
+Command: opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Project 1-461] DRC finished with 0 Errors
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.453 . Memory (MB): peak = 967.387 ; gain = 17.004
+
+Starting Cache Timing Information Task
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Ending Cache Timing Information Task | Checksum: 28388c44a
+
+Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 1516.734 ; gain = 549.348
+
+Starting Logic Optimization Task
+
+Phase 1 Retarget
+INFO: [Opt 31-138] Pushed 2 inverter(s) to 184 load pin(s).
+INFO: [Opt 31-49] Retargeted 0 cell(s).
+Phase 1 Retarget | Checksum: 17c0ee471
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.921 . Memory (MB): peak = 1714.824 ; gain = 0.000
+INFO: [Opt 31-389] Phase Retarget created 31 cells and removed 97 cells
+
+Phase 2 Constant propagation
+INFO: [Opt 31-138] Pushed 1 inverter(s) to 1 load pin(s).
+Phase 2 Constant propagation | Checksum: 1fe0923b0
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 1714.824 ; gain = 0.000
+INFO: [Opt 31-389] Phase Constant propagation created 438 cells and removed 1038 cells
+
+Phase 3 Sweep
+Phase 3 Sweep | Checksum: 16ed930dc
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 1714.824 ; gain = 0.000
+INFO: [Opt 31-389] Phase Sweep created 0 cells and removed 237 cells
+
+Phase 4 BUFG optimization
+INFO: [Opt 31-1112] Starts optimizing BUFG(s) with a common MMCM/DPLL/XPLL driver.
+INFO: [Opt 31-1112] Starts optimizing BUFG(s) with a common driver.
+INFO: [Opt 31-1092] Phase BUFG optimization transformed 0 BUFG(s) to MBUFG(s).
+Phase 4 BUFG optimization | Checksum: 16ed930dc
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:02 . Memory (MB): peak = 1714.824 ; gain = 0.000
+INFO: [Opt 31-662] Phase BUFG optimization created 0 cells of which 0 are BUFGs and removed 0 cells.
+
+Phase 5 Shift Register Optimization
+INFO: [Opt 31-1064] SRL Remap converted 0 SRLs to 0 registers and converted 0 registers of register chains to 0 SRLs
+Phase 5 Shift Register Optimization | Checksum: 16ed930dc
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:02 . Memory (MB): peak = 1714.824 ; gain = 0.000
+INFO: [Opt 31-389] Phase Shift Register Optimization created 0 cells and removed 0 cells
+
+Phase 6 Post Processing Netlist
+Phase 6 Post Processing Netlist | Checksum: 16ed930dc
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:02 . Memory (MB): peak = 1714.824 ; gain = 0.000
+INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 0 cells
+Opt_design Change Summary
+=========================
+
+
+-------------------------------------------------------------------------------------------------------------------------
+|  Phase                        |  #Cells created  |  #Cells Removed  |  #Constrained objects preventing optimizations  |
+-------------------------------------------------------------------------------------------------------------------------
+|  Retarget                     |              31  |              97  |                                              0  |
+|  Constant propagation         |             438  |            1038  |                                              0  |
+|  Sweep                        |               0  |             237  |                                              0  |
+|  BUFG optimization            |               0  |               0  |                                              0  |
+|  Shift Register Optimization  |               0  |               0  |                                              0  |
+|  Post Processing Netlist      |               0  |               0  |                                              0  |
+-------------------------------------------------------------------------------------------------------------------------
+
+
+
+Starting Connectivity Check Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.039 . Memory (MB): peak = 1714.824 ; gain = 0.000
+Ending Logic Optimization Task | Checksum: 163fcf907
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 1714.824 ; gain = 0.000
+
+Starting Power Optimization Task
+INFO: [Pwropt 34-132] Skipping clock gating for clocks with a period < 2.00 ns.
+Ending Power Optimization Task | Checksum: 163fcf907
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.021 . Memory (MB): peak = 1714.824 ; gain = 0.000
+
+Starting Final Cleanup Task
+Ending Final Cleanup Task | Checksum: 163fcf907
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1714.824 ; gain = 0.000
+
+Starting Netlist Obfuscation Task
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 1714.824 ; gain = 0.000
+Ending Netlist Obfuscation Task | Checksum: 163fcf907
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 1714.824 ; gain = 0.000
+INFO: [Common 17-83] Releasing license: Implementation
+30 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+opt_design completed successfully
+opt_design: Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 1714.824 ; gain = 764.441
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1714.824 ; gain = 0.000
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Writing placer database...
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Write XDEF Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.050 . Memory (MB): peak = 1714.824 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.runs/impl_1/pio_system_wrapper_opt.dcp' has been generated.
+INFO: [runtcl-4] Executing : report_drc -file pio_system_wrapper_drc_opted.rpt -pb pio_system_wrapper_drc_opted.pb -rpx pio_system_wrapper_drc_opted.rpx
+Command: report_drc -file pio_system_wrapper_drc_opted.rpt -pb pio_system_wrapper_drc_opted.pb -rpx pio_system_wrapper_drc_opted.rpx
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Coretcl 2-168] The results of DRC are in file E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.runs/impl_1/pio_system_wrapper_drc_opted.rpt.
+report_drc completed successfully
+Command: place_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+Running DRC as a precondition to command place_design
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+
+Starting Placer Task
+INFO: [Place 30-611] Multithreading enabled for place_design using a maximum of 2 CPUs
+
+Phase 1 Placer Initialization
+
+Phase 1.1 Placer Initialization Netlist Sorting
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.008 . Memory (MB): peak = 1714.824 ; gain = 0.000
+Phase 1.1 Placer Initialization Netlist Sorting | Checksum: f97f6419
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.024 . Memory (MB): peak = 1714.824 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 1714.824 ; gain = 0.000
+
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device | Checksum: 2ad05eff
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 1714.824 ; gain = 0.000
+
+Phase 1.3 Build Placer Netlist Model
+Phase 1.3 Build Placer Netlist Model | Checksum: fed9d5fd
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:04 . Memory (MB): peak = 1767.289 ; gain = 52.465
+
+Phase 1.4 Constrain Clocks/Macros
+Phase 1.4 Constrain Clocks/Macros | Checksum: fed9d5fd
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:04 . Memory (MB): peak = 1767.289 ; gain = 52.465
+Phase 1 Placer Initialization | Checksum: fed9d5fd
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:04 . Memory (MB): peak = 1767.289 ; gain = 52.465
+
+Phase 2 Global Placement
+
+Phase 2.1 Floorplanning
+Phase 2.1 Floorplanning | Checksum: 11e4df265
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:05 . Memory (MB): peak = 1767.289 ; gain = 52.465
+
+Phase 2.2 Global Placement Core
+
+Phase 2.2.1 Physical Synthesis In Placer
+INFO: [Physopt 32-1018] Found 1116 candidate LUT instances to create LUTNM shape
+INFO: [Physopt 32-775] End 1 Pass. Optimized 353 nets or cells. Created 0 new cell, deleted 353 existing cells and moved 0 existing cell
+INFO: [Physopt 32-65] No nets found for high-fanout optimization.
+INFO: [Physopt 32-232] Optimized 0 net. Created 0 new instance.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-670] No setup violation found.  DSP Register Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  Shift Register to Pipeline Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  Shift Register Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  BRAM Register Optimization was not performed.
+INFO: [Physopt 32-949] No candidate nets found for HD net replication
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 1767.289 ; gain = 0.000
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization                                     |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  LUT Combining                                    |            0  |            353  |                   353  |           0  |           1  |  00:00:03  |
+|  Very High Fanout                                 |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  DSP Register                                     |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Shift Register to Pipeline                       |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Shift Register                                   |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  BRAM Register                                    |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Dynamic/Static Region Interface Net Replication  |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Total                                            |            0  |            353  |                   353  |           0  |           3  |  00:00:03  |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Phase 2.2.1 Physical Synthesis In Placer | Checksum: 184e98786
+
+Time (s): cpu = 00:00:20 ; elapsed = 00:00:15 . Memory (MB): peak = 1767.289 ; gain = 52.465
+Phase 2.2 Global Placement Core | Checksum: 2050ec38c
+
+Time (s): cpu = 00:00:21 ; elapsed = 00:00:16 . Memory (MB): peak = 1767.289 ; gain = 52.465
+Phase 2 Global Placement | Checksum: 2050ec38c
+
+Time (s): cpu = 00:00:21 ; elapsed = 00:00:16 . Memory (MB): peak = 1767.289 ; gain = 52.465
+
+Phase 3 Detail Placement
+
+Phase 3.1 Commit Multi Column Macros
+Phase 3.1 Commit Multi Column Macros | Checksum: 1ffc7a6da
+
+Time (s): cpu = 00:00:22 ; elapsed = 00:00:17 . Memory (MB): peak = 1767.289 ; gain = 52.465
+
+Phase 3.2 Commit Most Macros & LUTRAMs
+Phase 3.2 Commit Most Macros & LUTRAMs | Checksum: 1d7f99677
+
+Time (s): cpu = 00:00:25 ; elapsed = 00:00:19 . Memory (MB): peak = 1767.289 ; gain = 52.465
+
+Phase 3.3 Area Swap Optimization
+Phase 3.3 Area Swap Optimization | Checksum: 1be82d08e
+
+Time (s): cpu = 00:00:25 ; elapsed = 00:00:19 . Memory (MB): peak = 1767.289 ; gain = 52.465
+
+Phase 3.4 Pipeline Register Optimization
+Phase 3.4 Pipeline Register Optimization | Checksum: 26f63aa76
+
+Time (s): cpu = 00:00:25 ; elapsed = 00:00:19 . Memory (MB): peak = 1767.289 ; gain = 52.465
+
+Phase 3.5 Small Shape Detail Placement
+Phase 3.5 Small Shape Detail Placement | Checksum: 18564db60
+
+Time (s): cpu = 00:00:31 ; elapsed = 00:00:26 . Memory (MB): peak = 1767.289 ; gain = 52.465
+
+Phase 3.6 Re-assign LUT pins
+Phase 3.6 Re-assign LUT pins | Checksum: 1907a636b
+
+Time (s): cpu = 00:00:32 ; elapsed = 00:00:27 . Memory (MB): peak = 1767.289 ; gain = 52.465
+
+Phase 3.7 Pipeline Register Optimization
+Phase 3.7 Pipeline Register Optimization | Checksum: 2401778d3
+
+Time (s): cpu = 00:00:32 ; elapsed = 00:00:27 . Memory (MB): peak = 1767.289 ; gain = 52.465
+Phase 3 Detail Placement | Checksum: 2401778d3
+
+Time (s): cpu = 00:00:33 ; elapsed = 00:00:27 . Memory (MB): peak = 1767.289 ; gain = 52.465
+
+Phase 4 Post Placement Optimization and Clean-Up
+
+Phase 4.1 Post Commit Optimization
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+
+Phase 4.1.1 Post Placement Optimization
+Post Placement Optimization Initialization | Checksum: 1df0fff18
+
+Phase 4.1.1.1 BUFG Insertion
+INFO: [Place 46-33] Processed net pio_system_i/pio_axi_0/inst/core_i_1_n_0, BUFG insertion was skipped due to placement/routing conflicts.
+INFO: [Place 46-56] BUFG insertion identified 1 candidate nets. Inserted BUFG: 0, Replicated BUFG Driver: 0, Skipped due to Placement/Routing Conflicts: 1, Skipped due to Timing Degradation: 0, Skipped due to Illegal Netlist: 0.
+Phase 4.1.1.1 BUFG Insertion | Checksum: 1df0fff18
+
+Time (s): cpu = 00:00:36 ; elapsed = 00:00:30 . Memory (MB): peak = 1809.609 ; gain = 94.785
+INFO: [Place 30-746] Post Placement Timing Summary WNS=0.528. For the most accurate timing information please run report_timing.
+Phase 4.1.1 Post Placement Optimization | Checksum: cdc43c2c
+
+Time (s): cpu = 00:00:37 ; elapsed = 00:00:31 . Memory (MB): peak = 1809.609 ; gain = 94.785
+Phase 4.1 Post Commit Optimization | Checksum: cdc43c2c
+
+Time (s): cpu = 00:00:37 ; elapsed = 00:00:31 . Memory (MB): peak = 1809.609 ; gain = 94.785
+
+Phase 4.2 Post Placement Cleanup
+Phase 4.2 Post Placement Cleanup | Checksum: cdc43c2c
+
+Time (s): cpu = 00:00:37 ; elapsed = 00:00:31 . Memory (MB): peak = 1809.609 ; gain = 94.785
+
+Phase 4.3 Placer Reporting
+Phase 4.3 Placer Reporting | Checksum: cdc43c2c
+
+Time (s): cpu = 00:00:37 ; elapsed = 00:00:31 . Memory (MB): peak = 1809.609 ; gain = 94.785
+
+Phase 4.4 Final Placement Cleanup
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 1809.609 ; gain = 0.000
+Phase 4.4 Final Placement Cleanup | Checksum: 882df010
+
+Time (s): cpu = 00:00:37 ; elapsed = 00:00:31 . Memory (MB): peak = 1809.609 ; gain = 94.785
+Phase 4 Post Placement Optimization and Clean-Up | Checksum: 882df010
+
+Time (s): cpu = 00:00:37 ; elapsed = 00:00:31 . Memory (MB): peak = 1809.609 ; gain = 94.785
+Ending Placer Task | Checksum: 7cdf5d36
+
+Time (s): cpu = 00:00:37 ; elapsed = 00:00:31 . Memory (MB): peak = 1809.609 ; gain = 94.785
+INFO: [Common 17-83] Releasing license: Implementation
+61 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+place_design completed successfully
+place_design: Time (s): cpu = 00:00:39 ; elapsed = 00:00:32 . Memory (MB): peak = 1809.609 ; gain = 94.785
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1809.609 ; gain = 0.000
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Writing placer database...
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Write XDEF Complete: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.856 . Memory (MB): peak = 1809.609 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.runs/impl_1/pio_system_wrapper_placed.dcp' has been generated.
+INFO: [runtcl-4] Executing : report_io -file pio_system_wrapper_io_placed.rpt
+report_io: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.044 . Memory (MB): peak = 1809.609 ; gain = 0.000
+INFO: [runtcl-4] Executing : report_utilization -file pio_system_wrapper_utilization_placed.rpt -pb pio_system_wrapper_utilization_placed.pb
+INFO: [runtcl-4] Executing : report_control_sets -verbose -file pio_system_wrapper_control_sets_placed.rpt
+report_control_sets: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.026 . Memory (MB): peak = 1809.609 ; gain = 0.000
+Command: phys_opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Vivado_Tcl 4-383] Design worst setup slack (WNS) is greater than or equal to 0.250 ns. Skipping all physical synthesis optimizations.
+INFO: [Vivado_Tcl 4-232] No setup violation found. The netlist was not modified.
+INFO: [Common 17-83] Releasing license: Implementation
+70 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+phys_opt_design completed successfully
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 1820.973 ; gain = 0.000
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Writing placer database...
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Write XDEF Complete: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.799 . Memory (MB): peak = 1837.805 ; gain = 16.832
+INFO: [Common 17-1381] The checkpoint 'E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.runs/impl_1/pio_system_wrapper_physopt.dcp' has been generated.
+Command: route_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+Running DRC as a precondition to command route_design
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+
+
+Starting Routing Task
+INFO: [Route 35-254] Multithreading enabled for route_design using a maximum of 2 CPUs
+Checksum: PlaceDB: 235046d ConstDB: 0 ShapeSum: 7aaa58c9 RouteDB: 0
+
+Phase 1 Build RT Design
+Phase 1 Build RT Design | Checksum: 11cba9bc1
+
+Time (s): cpu = 00:00:20 ; elapsed = 00:00:17 . Memory (MB): peak = 1936.531 ; gain = 82.754
+Post Restoration Checksum: NetGraph: 96e803f6 NumContArr: 85d297cb Constraints: 0 Timing: 0
+
+Phase 2 Router Initialization
+
+Phase 2.1 Create Timer
+Phase 2.1 Create Timer | Checksum: 11cba9bc1
+
+Time (s): cpu = 00:00:20 ; elapsed = 00:00:17 . Memory (MB): peak = 1936.531 ; gain = 82.754
+
+Phase 2.2 Fix Topology Constraints
+Phase 2.2 Fix Topology Constraints | Checksum: 11cba9bc1
+
+Time (s): cpu = 00:00:20 ; elapsed = 00:00:18 . Memory (MB): peak = 1944.602 ; gain = 90.824
+
+Phase 2.3 Pre Route Cleanup
+Phase 2.3 Pre Route Cleanup | Checksum: 11cba9bc1
+
+Time (s): cpu = 00:00:20 ; elapsed = 00:00:18 . Memory (MB): peak = 1944.602 ; gain = 90.824
+ Number of Nodes with overlaps = 0
+
+Phase 2.4 Update Timing
+Phase 2.4 Update Timing | Checksum: 1cc1105c4
+
+Time (s): cpu = 00:00:25 ; elapsed = 00:00:21 . Memory (MB): peak = 1980.105 ; gain = 126.328
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=1.146  | TNS=0.000  | WHS=-0.165 | THS=-101.958|
+
+Phase 2 Router Initialization | Checksum: 1ad2691b2
+
+Time (s): cpu = 00:00:27 ; elapsed = 00:00:23 . Memory (MB): peak = 1992.066 ; gain = 138.289
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 0 %
+  Global Horizontal Routing Utilization  = 0 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 19432
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 19432
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+
+Phase 3 Initial Routing
+Phase 3 Initial Routing | Checksum: 149e041fd
+
+Time (s): cpu = 00:00:30 ; elapsed = 00:00:25 . Memory (MB): peak = 1997.410 ; gain = 143.633
+
+Phase 4 Rip-up And Reroute
+
+Phase 4.1 Global Iteration 0
+ Number of Nodes with overlaps = 7814
+ Number of Nodes with overlaps = 2432
+ Number of Nodes with overlaps = 1127
+ Number of Nodes with overlaps = 397
+ Number of Nodes with overlaps = 139
+ Number of Nodes with overlaps = 56
+ Number of Nodes with overlaps = 26
+ Number of Nodes with overlaps = 38
+ Number of Nodes with overlaps = 1
+ Number of Nodes with overlaps = 2
+ Number of Nodes with overlaps = 1
+ Number of Nodes with overlaps = 3
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.880  | TNS=0.000  | WHS=N/A    | THS=N/A    |
+
+Phase 4.1 Global Iteration 0 | Checksum: 19c6e1954
+
+Time (s): cpu = 00:01:12 ; elapsed = 00:00:52 . Memory (MB): peak = 1997.410 ; gain = 143.633
+Phase 4 Rip-up And Reroute | Checksum: 19c6e1954
+
+Time (s): cpu = 00:01:12 ; elapsed = 00:00:52 . Memory (MB): peak = 1997.410 ; gain = 143.633
+
+Phase 5 Delay and Skew Optimization
+
+Phase 5.1 Delay CleanUp
+Phase 5.1 Delay CleanUp | Checksum: 19c6e1954
+
+Time (s): cpu = 00:01:12 ; elapsed = 00:00:52 . Memory (MB): peak = 1997.410 ; gain = 143.633
+
+Phase 5.2 Clock Skew Optimization
+Phase 5.2 Clock Skew Optimization | Checksum: 19c6e1954
+
+Time (s): cpu = 00:01:12 ; elapsed = 00:00:52 . Memory (MB): peak = 1997.410 ; gain = 143.633
+Phase 5 Delay and Skew Optimization | Checksum: 19c6e1954
+
+Time (s): cpu = 00:01:12 ; elapsed = 00:00:52 . Memory (MB): peak = 1997.410 ; gain = 143.633
+
+Phase 6 Post Hold Fix
+
+Phase 6.1 Hold Fix Iter
+
+Phase 6.1.1 Update Timing
+Phase 6.1.1 Update Timing | Checksum: 165164611
+
+Time (s): cpu = 00:01:13 ; elapsed = 00:00:53 . Memory (MB): peak = 1997.410 ; gain = 143.633
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.892  | TNS=0.000  | WHS=0.100  | THS=0.000  |
+
+Phase 6.1 Hold Fix Iter | Checksum: 165164611
+
+Time (s): cpu = 00:01:13 ; elapsed = 00:00:53 . Memory (MB): peak = 1997.410 ; gain = 143.633
+Phase 6 Post Hold Fix | Checksum: 165164611
+
+Time (s): cpu = 00:01:13 ; elapsed = 00:00:53 . Memory (MB): peak = 1997.410 ; gain = 143.633
+
+Phase 7 Route finalize
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 5.88568 %
+  Global Horizontal Routing Utilization  = 7.08739 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 0
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 0
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+Phase 7 Route finalize | Checksum: 1bff765dc
+
+Time (s): cpu = 00:01:13 ; elapsed = 00:00:53 . Memory (MB): peak = 1997.410 ; gain = 143.633
+
+Phase 8 Verifying routed nets
+
+ Verification completed successfully
+Phase 8 Verifying routed nets | Checksum: 1bff765dc
+
+Time (s): cpu = 00:01:14 ; elapsed = 00:00:53 . Memory (MB): peak = 1997.410 ; gain = 143.633
+
+Phase 9 Depositing Routes
+Phase 9 Depositing Routes | Checksum: 17d78a35a
+
+Time (s): cpu = 00:01:15 ; elapsed = 00:00:55 . Memory (MB): peak = 1997.410 ; gain = 143.633
+
+Phase 10 Post Router Timing
+INFO: [Route 35-57] Estimated Timing Summary | WNS=0.892  | TNS=0.000  | WHS=0.100  | THS=0.000  |
+
+INFO: [Route 35-327] The final timing numbers are based on the router estimated timing analysis. For a complete and accurate timing signoff, please run report_timing_summary.
+Phase 10 Post Router Timing | Checksum: 17d78a35a
+
+Time (s): cpu = 00:01:15 ; elapsed = 00:00:56 . Memory (MB): peak = 1997.410 ; gain = 143.633
+INFO: [Route 35-16] Router Completed Successfully
+
+Time (s): cpu = 00:01:16 ; elapsed = 00:00:56 . Memory (MB): peak = 1997.410 ; gain = 143.633
+
+Routing Is Done.
+INFO: [Common 17-83] Releasing license: Implementation
+84 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+route_design completed successfully
+route_design: Time (s): cpu = 00:01:18 ; elapsed = 00:00:57 . Memory (MB): peak = 1997.410 ; gain = 159.605
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1997.410 ; gain = 0.000
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Writing placer database...
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Write XDEF Complete: Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 1997.410 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.runs/impl_1/pio_system_wrapper_routed.dcp' has been generated.
+INFO: [runtcl-4] Executing : report_drc -file pio_system_wrapper_drc_routed.rpt -pb pio_system_wrapper_drc_routed.pb -rpx pio_system_wrapper_drc_routed.rpx
+Command: report_drc -file pio_system_wrapper_drc_routed.rpt -pb pio_system_wrapper_drc_routed.pb -rpx pio_system_wrapper_drc_routed.rpx
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Coretcl 2-168] The results of DRC are in file E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.runs/impl_1/pio_system_wrapper_drc_routed.rpt.
+report_drc completed successfully
+INFO: [runtcl-4] Executing : report_methodology -file pio_system_wrapper_methodology_drc_routed.rpt -pb pio_system_wrapper_methodology_drc_routed.pb -rpx pio_system_wrapper_methodology_drc_routed.rpx
+Command: report_methodology -file pio_system_wrapper_methodology_drc_routed.rpt -pb pio_system_wrapper_methodology_drc_routed.pb -rpx pio_system_wrapper_methodology_drc_routed.rpx
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [DRC 23-133] Running Methodology with 2 threads
+INFO: [Coretcl 2-1520] The results of Report Methodology are in file E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.runs/impl_1/pio_system_wrapper_methodology_drc_routed.rpt.
+report_methodology completed successfully
+INFO: [runtcl-4] Executing : report_power -file pio_system_wrapper_power_routed.rpt -pb pio_system_wrapper_power_summary_routed.pb -rpx pio_system_wrapper_power_routed.rpx
+Command: report_power -file pio_system_wrapper_power_routed.rpt -pb pio_system_wrapper_power_summary_routed.pb -rpx pio_system_wrapper_power_routed.rpx
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+96 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+report_power: Time (s): cpu = 00:00:09 ; elapsed = 00:00:07 . Memory (MB): peak = 2053.664 ; gain = 26.984
+INFO: [runtcl-4] Executing : report_route_status -file pio_system_wrapper_route_status.rpt -pb pio_system_wrapper_route_status.pb
+INFO: [runtcl-4] Executing : report_timing_summary -max_paths 10 -file pio_system_wrapper_timing_summary_routed.rpt -pb pio_system_wrapper_timing_summary_routed.pb -rpx pio_system_wrapper_timing_summary_routed.rpx -warn_on_violation 
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+INFO: [runtcl-4] Executing : report_incremental_reuse -file pio_system_wrapper_incremental_reuse_routed.rpt
+INFO: [Vivado_Tcl 4-1062] Incremental flow is disabled. No incremental reuse Info to report.
+INFO: [runtcl-4] Executing : report_clock_utilization -file pio_system_wrapper_clock_utilization_routed.rpt
+INFO: [runtcl-4] Executing : report_bus_skew -warn_on_violation -file pio_system_wrapper_bus_skew_routed.rpt -pb pio_system_wrapper_bus_skew_routed.pb -rpx pio_system_wrapper_bus_skew_routed.rpx
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+Command: write_bitstream -force pio_system_wrapper.bit
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+Running DRC as a precondition to command write_bitstream
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado 12-3199] DRC finished with 0 Errors
+INFO: [Vivado 12-3200] Please refer to the DRC report (report_drc) for more information.
+INFO: [Designutils 20-2272] Running write_bitstream with 2 threads.
+Loading data files...
+Loading site data...
+Loading route data...
+Processing options...
+Creating bitmap...
+Creating bitstream...
+Writing bitstream ./pio_system_wrapper.bit...
+INFO: [Vivado 12-1842] Bitgen Completed Successfully.
+INFO: [Project 1-120] WebTalk data collection is mandatory when using a WebPACK part without a full Vivado license. To see the specific WebTalk data collected for your design, open the usage_statistics_webtalk.html or usage_statistics_webtalk.xml file in the implementation directory.
+INFO: [Common 17-83] Releasing license: Implementation
+115 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+write_bitstream completed successfully
+write_bitstream: Time (s): cpu = 00:00:17 ; elapsed = 00:00:16 . Memory (MB): peak = 2530.809 ; gain = 475.570
+INFO: [Common 17-206] Exiting Vivado at Mon Dec  7 13:13:04 2026...
+[Mon Dec  7 13:13:09 2026] impl_1 finished
+wait_on_run: Time (s): cpu = 00:00:01 ; elapsed = 00:05:21 . Memory (MB): peak = 653.250 ; gain = 0.000
+INFO: [Device 21-403] Loading part xc7z020clg400-2
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.086 . Memory (MB): peak = 839.578 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 322 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2019.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+Reading XDEF placement.
+Reading placer database...
+Reading XDEF routing.
+Read XDEF File: Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 1574.121 ; gain = 11.000
+Restored from archive | CPU: 2.000000 secs | Memory: 0.000000 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 1574.121 ; gain = 11.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 1574.121 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 16 instances were transformed.
+  IOBUF => IOBUF (IBUF, OBUFT): 4 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 12 instances
+
+open_run: Time (s): cpu = 00:00:14 ; elapsed = 00:00:16 . Memory (MB): peak = 1574.121 ; gain = 920.871
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+Command: report_drc -file E:/soc_pio-apb_soc_pio/build/pio_zynq/drc.rpt
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Coretcl 2-168] The results of DRC are in file E:/soc_pio-apb_soc_pio/build/pio_zynq/drc.rpt.
+report_drc completed successfully
+report_io: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.026 . Memory (MB): peak = 1704.266 ; gain = 0.000
+INFO: [Vivado 12-4895] Creating Hardware Platform: E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.xsa ...
+INFO: [Hsi 55-2053] elapsed time for repository (D:/Xilinx/Vivado/2019.2/data\embeddedsw) loading 1 seconds
+WARNING: [Vivado 12-4334] Failed to remove tmp dir
+INFO: [Vivado 12-4896] Successfully created Hardware Platform: E:/soc_pio-apb_soc_pio/build/pio_zynq/pio_zynq.xsa
+write_hw_platform: Time (s): cpu = 00:00:06 ; elapsed = 00:00:08 . Memory (MB): peak = 1728.320 ; gain = 24.055
+INFO: [Common 17-206] Exiting Vivado at Mon Dec  7 13:13:37 2026...

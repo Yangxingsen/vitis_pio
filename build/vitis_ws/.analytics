@@ -1,0 +1,11 @@
+timestamp=[2026-12-07 17:49:23], mode=APP_CREATION, duration=0:00:11.372, duration_ms=11372, data={name=pio_gpio, project_type=sdk, os=standalone, processor=cortex-a9, runtime=C/C++, platform=ax7020_pio, application_type=application}
+timestamp=[2026-12-07 17:50:04], mode=PLATFORM_GENERATION, duration=0:00:40.824, duration_ms=40824, data={name=ax7020_pio}
+timestamp=[2026-12-07 17:52:29], mode=APP_CREATION, duration=0:00:10.123, duration_ms=10123, data={name=pio_spi, project_type=sdk, os=standalone, processor=cortex-a9, runtime=C/C++, platform=ax7020_pio, application_type=application}
+timestamp=[2026-12-07 17:54:50], mode=PLATFORM_GENERATION, duration=0:00:41.981, duration_ms=41981, data={name=ax7020_pio}
+timestamp=[2026-12-07 18:09:23], mode=WORKBENCH_START, duration=0:00:11.597, duration_ms=11597, data={}
+timestamp=[2026-12-07 18:09:24], mode=WORKBENCH_UI_INIT, duration=0:00:01.015, duration_ms=1015, data={editors_count=0, platform_editors_count=0, projects_count=5, platform_projects_count=1, active_platform_editor=false, projects=ax7020_pio,pio_gpio,pio_gpio_system,pio_spi,pio_spi_system}
+timestamp=[2026-12-07 18:24:34], mode=PLATFORM_GENERATION, duration=0:00:55.845, duration_ms=55845, data={name=ax7020_pio}
+timestamp=[2026-12-08 10:16:33], mode=WORKBENCH_START, duration=0:00:10.656, duration_ms=10656, data={}
+timestamp=[2026-12-08 10:16:35], mode=WORKBENCH_UI_INIT, duration=0:00:01.444, duration_ms=1444, data={editors_count=6, platform_editors_count=0, projects_count=6, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,ax7020_pio,pio_gpio,pio_gpio_system,pio_spi,pio_spi_system}
+timestamp=[2026-12-08 10:19:53], mode=WORKBENCH_START, duration=0:00:07.704, duration_ms=7704, data={}
+timestamp=[2026-12-08 10:19:53], mode=WORKBENCH_UI_INIT, duration=0:00:00.721, duration_ms=721, data={editors_count=6, platform_editors_count=0, projects_count=6, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,ax7020_pio,pio_gpio,pio_gpio_system,pio_spi,pio_spi_system}
